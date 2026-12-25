@@ -257,10 +257,34 @@
      "t": "Épreuve blanche chronométrée (30 min)"
     }
    ]
+  },
+  {
+   "id": "maths",
+   "short": "Maths",
+   "name": "Les maths du collégien",
+   "chapters": []
   }
  ],
  "extra": {
   "dnb": [
+   [
+    "×",
+    "Maths : proportionnalité et produit en croix",
+    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "maths/ch01.html"
+   ],
+   [
+    "↔",
+    "Maths : conversions d’unités",
+    "tableau de conversion, volumes, durées, vitesses",
+    "maths/ch02.html"
+   ],
+   [
+    "∆",
+    "Maths : utiliser une formule",
+    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "maths/ch03.html"
+   ],
    [
     "⏱",
     "Questions flash du brevet",
@@ -268,16 +292,84 @@
     ""
    ],
    [
-    "✓",
-    "Fiche méthode : unités et conversions",
-    "les conversions qui tombent au brevet",
-    ""
-   ],
-   [
     "∑",
     "Le formulaire du brevet",
     "v = d/t, P = m × g, U = R × I, E = P × t, Ec = ½ m v²…",
     ""
+   ]
+  ],
+  "c6": [
+   [
+    "×",
+    "Maths : proportionnalité et produit en croix",
+    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "maths/ch01.html"
+   ],
+   [
+    "↔",
+    "Maths : conversions d’unités",
+    "tableau de conversion, volumes, durées, vitesses",
+    "maths/ch02.html"
+   ]
+  ],
+  "c5": [
+   [
+    "×",
+    "Maths : proportionnalité et produit en croix",
+    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "maths/ch01.html"
+   ],
+   [
+    "↔",
+    "Maths : conversions d’unités",
+    "tableau de conversion, volumes, durées, vitesses",
+    "maths/ch02.html"
+   ],
+   [
+    "∆",
+    "Maths : utiliser une formule",
+    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "maths/ch03.html"
+   ]
+  ],
+  "c4": [
+   [
+    "×",
+    "Maths : proportionnalité et produit en croix",
+    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "maths/ch01.html"
+   ],
+   [
+    "↔",
+    "Maths : conversions d’unités",
+    "tableau de conversion, volumes, durées, vitesses",
+    "maths/ch02.html"
+   ],
+   [
+    "∆",
+    "Maths : utiliser une formule",
+    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "maths/ch03.html"
+   ]
+  ],
+  "c3": [
+   [
+    "×",
+    "Maths : proportionnalité et produit en croix",
+    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "maths/ch01.html"
+   ],
+   [
+    "↔",
+    "Maths : conversions d’unités",
+    "tableau de conversion, volumes, durées, vitesses",
+    "maths/ch02.html"
+   ],
+   [
+    "∆",
+    "Maths : utiliser une formule",
+    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "maths/ch03.html"
    ]
   ]
  }
