@@ -1,0 +1,17 @@
+# Publication sur La Forge des communs numériques éducatifs (GitLab Pages).
+# La dernière version du site est récupérée depuis le dépôt source à chaque exécution.
+pages:
+  image:
+    name: alpine/git:latest
+    entrypoint: [""]
+  script:
+    - git clone --depth 1 https://github.com/jelavielle/labo-college.git src
+    - rm -rf src/.git src/source
+    - mv src public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"

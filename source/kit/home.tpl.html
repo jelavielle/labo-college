@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ · physique-chimie</title><meta name="description" content="__DESC__">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>__THEME__
+
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px)}
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:.1em 0 .25em;text-wrap:balance}
+.kick{color:var(--mut);margin:0;font-weight:700}
+.lead{color:var(--mut);margin:0;max-width:60ch;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.legend i{width:14px;height:14px;border-radius:50%}
+body.bts .legend{display:none}.item.off{opacity:.55;cursor:not-allowed;font-weight:600}.item.off:hover{background:var(--soft)}.item.off span{font-size:13px}body.bts .hero{aspect-ratio:5/2}
+.hero{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:28px}
+.tile{--acc:var(--matiere);position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;min-height:170px;border-radius:20px;border:0;background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line);cursor:pointer;font-weight:400;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc)}
+.tile .n{width:56px;height:56px;border-radius:16px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+.tile b{font-size:18px;line-height:1.2}
+.tile small{color:var(--mut);margin-top:auto;font-size:13px}
+.tile .new{position:absolute;top:14px;right:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tile.ece{--acc:var(--ece);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.sec{grid-column:1/-1;margin:18px 2px 0;font-size:22px}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}
+.lv button{border:0;background:none;color:var(--mut);font-weight:700;font-size:16px;padding:9px 18px;border-radius:999px;cursor:pointer}
+.lv button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px 6px}.sub:empty{display:none}
+.sub button{border:1.5px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;font-size:14.5px;padding:6px 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.sub button[aria-selected=true]{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.prep{grid-column:1/-1;margin:6px 0 10px;padding:22px 24px;border:1.5px dashed var(--line);border-radius:18px;background:var(--card);color:var(--mut);font-size:16px}.prep b{color:var(--ink)}
+.tile.soon{opacity:.55;cursor:default}.tile.soon:hover{transform:none;background:var(--card);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line)}
+.ov{position:fixed;inset:0;background:rgba(10,10,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.win{--acc:var(--matiere);width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.win .head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.win .n{width:56px;height:56px;border-radius:16px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.win h2{margin:0;font-size:22px;line-height:1.15}.win .th{color:var(--mut);font-size:13px}
+.win a.item,.item.off{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);text-decoration:none;margin:8px 0;font-weight:700}
+.win a.item:hover{background:var(--acc-soft)}
+.labd{margin:8px 0;border:1px solid var(--line);border-radius:14px;padding:0 12px}.labd summary{cursor:pointer;padding:12px 2px;font-weight:700}.labd .item{font-weight:600;font-size:14px;padding:9px 12px}.labth{margin:10px 2px 2px;font-size:13px;font-weight:700;color:var(--mut)}
+.win a.big{background:var(--acc);color:#fff}
+.win a.big:hover{filter:brightness(1.08);background:var(--acc)}
+.win .x{margin-left:auto}
+.soon{color:var(--mut);font-size:14px;margin:10px 2px}
+footer{color:var(--mut);font-size:14px;margin-top:36px}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}.hero{aspect-ratio:16/9}}
+</style></head><body>
+<div class="wrap">
+<header><div><div class="lv" role="tablist" aria-label="Niveau">__TABS__</div><div class="sub" role="tablist" aria-label="Classe" id="sub"></div><p class="kick" id="kick">__KICK__</p><h1>__TITLE__</h1>
+<div class="legend">__LEGEND__</div></div>
+<div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
+<div class="grid" id="grid"></div>
+<footer>__FOOT__</footer></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="win" id="win"></div></div>
+<script>
+{
+const DATA=__DATA__,TH=__TH__,LN=__LN__,GR=__GR__,SUBL=__SUBL__,FAM=__FAM__,EXTRA=__EXTRA__,GOF=l=>Object.keys(GR).find(k=>GR[k].includes(l)),KICK='__KICK__';
+const g=document.getElementById('grid');let D=[],LV='__DEF__';
+function render(l){LV=l;D=DATA[l];const G=GOF(l);document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===G));try{localStorage.setItem('niv_'+G,l)}catch(e){}
+ const sb=document.getElementById('sub');sb.innerHTML=GR[G].length>1?GR[G].map(k=>`<button role="tab" data-l="${k}" aria-selected="${k===l}">${SUBL[k]}</button>`).join(''):'';sb.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.l));
+ document.getElementById('kick').textContent=KICK.replace('{niveau}',LN[l]);try{localStorage.setItem('niveau',l)}catch(e){};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
+ g.innerHTML=(D.length?'':`<p class="prep"><b>${LN[l]} : en préparation.</b></p>`)+D.map((c,i)=>(c.fam&&(i===0||D[i-1].fam!==c.fam)?`<h2 class="sec">${FAM[c.fam]||c.fam}</h2>`:'')+`<button class="tile${c.page?'':' soon'}" data-i="${i}" style="--acc:var(--${c.th})"${c.page?'':' aria-disabled="true"'}><span class="n num">${c.n}</span><b>${c.t}</b>${c.page?'<span class="new">cours + paillasse</span>':'<span class="new" style="background:var(--mut)">bientôt</span>'}<small>${c.page?'cours animé'+((c.acts||[]).some(x=>x[0]==='manip')?' · paillasse':'')+' · exercices':(c.note||'bientôt disponible')}</small></button>`).join('')+
+ ((EXTRA[l]||[]).length?`<h2 class="sec">Boîte à outils</h2>`+EXTRA[l].map(x=>x[3]?`<a class="tile ece" href="${x[3]}" style="text-decoration:none"><span class="n num">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></a>`:`<div class="tile ece soon"><span class="n num">${x[0]}</span><b>${x[1]}</b><span class="new" style="background:var(--mut)">bientôt</span><small>${x[2]}</small></div>`).join(''):'');
+ g.querySelectorAll('button.tile').forEach(b=>{if(b.classList.contains('soon'))return;b.onclick=()=>{last=b;open(+b.dataset.i)}})}
+const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
+function open(i){const c=D[i];win.style.setProperty('--acc',`var(--${c.th})`);const A=c.acts||[],sec=(k,t,f)=>A.filter(x=>x[0]===k).length?`<p class="th" style="margin:14px 2px 4px">${t}</p>`+A.filter(x=>x[0]===k).map(x=>`<a class="item" href="${x[2]}">${f(x[1])} <span>→</span></a>`).join(''):'';
+ win.innerHTML=`<div class="head"><span class="n num">${c.n}</span><div><div class="th">${LN[LV]}${c.fam?' · '+(FAM[c.fam]||c.fam):''} · ${TH[c.th]} · Chapitre ${c.n}</div><h2 id="wt">${c.t}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
+ `<a class="item big" href="${c.page}">Cours animé <span>→</span></a>`+sec('manip','Manipuler',t=>t.replace('Paillasse : ',''))+sec('anim','Animations',t=>t.replace('Animation : ',''))+sec('exo','S’exercer',t=>t);
+ win.querySelector('.x').onclick=close;ov.classList.add('on');win.querySelector('a,button').focus()}
+function close(){ov.classList.remove('on');last&&last.focus()}
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{const G=b.dataset.g;let l=null;try{l=localStorage.getItem('niv_'+G)}catch(e){}render(GR[G].includes(l)?l:GR[G][0])});
+let l0=location.hash.slice(1);if(!DATA[l0]){try{l0=localStorage.getItem('niveau')}catch(e){}}render(DATA[l0]?l0:'__DEF__');window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(DATA[h]&&h!==LV)render(h)});
+ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+__HERO__
+}
+</script><script>__TY__</script></body></html>

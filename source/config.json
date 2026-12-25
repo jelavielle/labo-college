@@ -1,0 +1,284 @@
+{
+ "title": "Labo Collège",
+ "desc": "Labo Collège : physique-chimie de la 6e à la 3e, cours animés, paillasses virtuelles, exercices à valeurs aléatoires et entraînement au brevet.",
+ "kick": "Physique-chimie · {niveau}",
+ "footer": "Labo Collège : site de physique-chimie réalisé par M. Lavielle. Simulations idéalisées, à confronter aux vraies expériences.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT. Aucune donnée personnelle collectée.",
+ "themes": {
+  "matiere": "Organisation et transformations de la matière",
+  "mouvement": "Mouvement et interactions",
+  "energie": "L’énergie et ses conversions",
+  "ondes": "Des signaux pour observer et communiquer"
+ },
+ "default": "c5",
+ "groups": [
+  {
+   "id": "6e",
+   "label": "6e",
+   "levels": [
+    "c6"
+   ]
+  },
+  {
+   "id": "5e",
+   "label": "5e",
+   "levels": [
+    "c5"
+   ]
+  },
+  {
+   "id": "4e",
+   "label": "4e",
+   "levels": [
+    "c4"
+   ]
+  },
+  {
+   "id": "3e",
+   "label": "3e",
+   "levels": [
+    "c3"
+   ]
+  },
+  {
+   "id": "brevet",
+   "label": "Brevet",
+   "levels": [
+    "dnb"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "id": "c6",
+   "name": "Sixième (sciences et technologie)",
+   "short": "6e",
+   "chapters": [
+    {
+     "n": 1,
+     "th": "matiere",
+     "t": "La matière qui nous entoure : états, masse et volume"
+    },
+    {
+     "n": 2,
+     "th": "matiere",
+     "t": "Mélanges et solutions"
+    },
+    {
+     "n": 3,
+     "th": "mouvement",
+     "t": "Décrire un mouvement"
+    },
+    {
+     "n": 4,
+     "th": "energie",
+     "t": "L’énergie autour de nous"
+    },
+    {
+     "n": 5,
+     "th": "ondes",
+     "t": "Lumière et son : des signaux"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "name": "Cinquième",
+   "short": "5e",
+   "chapters": [
+    {
+     "n": 1,
+     "th": "matiere",
+     "t": "États de la matière et changements d’état"
+    },
+    {
+     "n": 2,
+     "th": "matiere",
+     "t": "Corps purs et mélanges"
+    },
+    {
+     "n": 3,
+     "th": "matiere",
+     "t": "Dissolution et solubilité"
+    },
+    {
+     "n": 4,
+     "th": "matiere",
+     "t": "Séparer les constituants d’un mélange"
+    },
+    {
+     "n": 5,
+     "th": "mouvement",
+     "t": "Décrire un mouvement : trajectoire et vitesse"
+    },
+    {
+     "n": 6,
+     "th": "energie",
+     "t": "Sources et formes d’énergie"
+    },
+    {
+     "n": 7,
+     "th": "energie",
+     "t": "Le circuit électrique : série et dérivation"
+    },
+    {
+     "n": 8,
+     "th": "ondes",
+     "t": "La lumière : sources et propagation"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "name": "Quatrième",
+   "short": "4e",
+   "chapters": [
+    {
+     "n": 1,
+     "th": "matiere",
+     "t": "Molécules et atomes"
+    },
+    {
+     "n": 2,
+     "th": "matiere",
+     "t": "Les transformations chimiques"
+    },
+    {
+     "n": 3,
+     "th": "matiere",
+     "t": "La masse volumique"
+    },
+    {
+     "n": 4,
+     "th": "matiere",
+     "t": "Acides, bases et pH"
+    },
+    {
+     "n": 5,
+     "th": "mouvement",
+     "t": "Vitesse et relativité du mouvement"
+    },
+    {
+     "n": 6,
+     "th": "mouvement",
+     "t": "Forces et actions mécaniques"
+    },
+    {
+     "n": 7,
+     "th": "energie",
+     "t": "Intensité et tension : les lois des circuits"
+    },
+    {
+     "n": 8,
+     "th": "ondes",
+     "t": "Le son : émission, propagation, vitesse"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "name": "Troisième",
+   "short": "3e",
+   "chapters": [
+    {
+     "n": 1,
+     "th": "matiere",
+     "t": "Structure de l’atome et ions"
+    },
+    {
+     "n": 2,
+     "th": "matiere",
+     "t": "Identifier des ions, acides et métaux"
+    },
+    {
+     "n": 3,
+     "th": "matiere",
+     "t": "L’Univers et ses éléments chimiques"
+    },
+    {
+     "n": 4,
+     "th": "mouvement",
+     "t": "Poids, masse et gravitation"
+    },
+    {
+     "n": 5,
+     "th": "energie",
+     "t": "Énergie cinétique et énergie de position"
+    },
+    {
+     "n": 6,
+     "th": "energie",
+     "t": "Résistance et loi d’Ohm"
+    },
+    {
+     "n": 7,
+     "th": "energie",
+     "t": "Puissance et énergie électriques"
+    },
+    {
+     "n": 8,
+     "th": "ondes",
+     "t": "Signaux lumineux et sonores pour communiquer"
+    }
+   ]
+  },
+  {
+   "id": "dnb",
+   "name": "Préparation au brevet",
+   "short": "Brevet",
+   "chapters": [
+    {
+     "n": 1,
+     "th": "matiere",
+     "t": "Méthode : rédiger une réponse au brevet"
+    },
+    {
+     "n": 2,
+     "th": "matiere",
+     "t": "Sujets types : matière et transformations"
+    },
+    {
+     "n": 3,
+     "th": "mouvement",
+     "t": "Sujets types : mouvement et forces"
+    },
+    {
+     "n": 4,
+     "th": "energie",
+     "t": "Sujets types : énergie et électricité"
+    },
+    {
+     "n": 5,
+     "th": "ondes",
+     "t": "Sujets types : signaux lumineux et sonores"
+    },
+    {
+     "n": 6,
+     "th": "energie",
+     "t": "Épreuve blanche chronométrée (30 min)"
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "dnb": [
+   [
+    "⏱",
+    "Questions flash du brevet",
+    "une question au hasard sur tout le programme, réponse immédiate",
+    ""
+   ],
+   [
+    "✓",
+    "Fiche méthode : unités et conversions",
+    "les conversions qui tombent au brevet",
+    ""
+   ],
+   [
+    "∑",
+    "Le formulaire du brevet",
+    "v = d/t, P = m × g, U = R × I, E = P × t, Ec = ½ m v²…",
+    ""
+   ]
+  ]
+ }
+}
