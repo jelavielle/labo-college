@@ -1112,7 +1112,7 @@ tick(){return false},controls(S,M){const opts=[...new Set([M.vc,M.vc+5,M.vc-5>0?
 act(a,S,M,E){if(a==='in'){S.in^=1;return E.say(S.in?'Le niveau de l’eau est monté.':'Caillou retiré.')}if(a[0]==='v'){const x=+a.slice(1);S.ans.ok=x===M.vc;return S.ans.ok?E.ok('Exact : '+(M.v1+M.vc)+' − '+M.v1+' = '+M.vc+' mL.'):x===M.v1+M.vc?E.err('C’est le volume d’eau + caillou. Retire le volume d’eau seul.','v'):E.err('Fais la différence entre les deux lectures.','v')}},
 hint(){return 'Volume du caillou = volume lu avec le caillou − volume lu sans le caillou.'},
 bilan(S,M){return{items:[[!!S.ans.ok,'Volume du caillou trouvé',M.vc+' mL']],html:''}},demo:[['a','in'],['f',(S,M,B)=>B.act('v'+M.vc)]]};
-CHAPTER({num:1,level:'college6',theme:'matiere',themeName:'6e · '+TN.matiere,title:'La matière qui nous entoure : états, masse et volume',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:1,level:'c6',theme:'matiere',themeName:'6e · '+TN.matiere,title:'La matière qui nous entoure : états, masse et volume',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

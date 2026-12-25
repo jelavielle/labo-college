@@ -30,5 +30,5 @@ act(a,S,M,E){if(a[0]==='s'){S.sel=+a.slice(1);return E.say('Flacon choisi : '+SO
  if(a[0]==='c'){if(!S.tested[S.sel])return E.say('Teste d’abord ce flacon.');const c=+a[1];if(c!==cls(SOL[S.sel][1])){S.err++;return E.err('Compare le pH à 7.','c')}S.cl[S.sel]=c;if(M.idx.every(i=>S.cl[i]!=null)){S.ans.ok=true;return E.ok('Bravo : tous les flacons sont classés.')}return E.say('Bien classé.')}},
 hint(){return 'pH inférieur à 7 : acide ; égal à 7 : neutre ; supérieur à 7 : basique.'},
 bilan(S){return{items:[[!!S.ans.ok,'Tous les flacons classés'],[S.err===0,'Sans erreur']],html:''}},demo:[['f',(S,M,B)=>{M.idx.forEach(i=>{B.act('s'+i);B.act('test');B.act('c'+cls(SOL[i][1]))})}]]};
-CHAPTER({num:4,level:'college4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Acides, bases et pH',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:4,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Acides, bases et pH',slides:SLIDES,exo:EXO,manip:DEF});
 }

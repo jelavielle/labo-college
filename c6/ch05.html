@@ -1106,7 +1106,7 @@ act(a,S,M,E){if(a==='go'){S.t=0;S.stop=null;return E.say('Éclair ! Le chronomè
  if(a[0]==='d'){const x=+a.slice(1);S.ans.ok=x===M.d;return S.ans.ok?E.ok('Exact : environ '+fr(M.d*1000/340,1)+' s ÷ 3 ≈ '+fr(M.d,1)+' km.'):E.err('Divise le nombre de secondes par 3 pour avoir des kilomètres.','d')}},
 hint(){return 'Le son parcourt environ 1 km en 3 secondes.'},
 bilan(S,M){return{items:[[S.stop!=null,'Durée mesurée'],[!!S.ans.ok,'Distance estimée',fr(M.d,1)+' km']],html:''}},demo:[['f',(S,M,B)=>{S.stop=M.d*1000/340;B.act('d'+M.d)}]]};
-CHAPTER({num:5,level:'college6',theme:'ondes',themeName:'6e · '+TN.ondes,title:'Lumière et son : des signaux',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:5,level:'c6',theme:'ondes',themeName:'6e · '+TN.ondes,title:'Lumière et son : des signaux',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

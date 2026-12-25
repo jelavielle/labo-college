@@ -1104,7 +1104,7 @@ act(a,S,M,E){if(a==='raz'){S.n={C:0,H:0,O:0,N:0};S.ans={};return true}if(a[0]===
  if(a==='go'){const w=MOLS[M.k][2];const bad=EL.find(e=>(w[e]||0)!==S.n[e]);if(bad)return E.err('Compte les atomes de '+bad+' : la formule en demande '+(w[bad]||0)+', tu en as '+S.n[bad]+'.','n');S.ans.ok=true;return E.ok('Bravo : voici la molécule '+MOLS[M.k][1]+' !')}},
 hint(S,M){return 'Lis la formule : chaque chiffre en indice compte les atomes du symbole juste avant.'},
 bilan(S){return{items:[[!!S.ans.ok,'Molécule construite']],html:''}},demo:[['f',(S,M,B)=>{const w=MOLS[M.k][2];for(const e in w)for(let i=0;i<w[e];i++)B.act('+'+e);B.act('go')}]]};
-CHAPTER({num:1,level:'college4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Molécules et atomes',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:1,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Molécules et atomes',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

@@ -1093,7 +1093,7 @@ const EXO={vars:()=>({s:PICK([0,1,2,3,4,5,6,7]),d:PICK([0,1,2])}),stages:[
  QE(['Citer nos besoins en énergie.','Distinguer sources renouvelables et non renouvelables.','Dire qu’un objet convertit l’énergie.'],'Dans <b>Manipuler</b>, trie des sources d’énergie.',()=>srcs(1))]};
 const DEF=SORTER({title:'Trier les sources d’énergie',mission:'range chaque source d’énergie dans le bon bac.',bins:['renouvelable','non renouvelable'],colors:['var(--mouvement)','var(--matiere)'],n:8,
  items:SR.map(([t,b])=>[t,b,b?'Cette source vient d’un stock qui s’épuise : non renouvelable.':'Cette source se renouvelle sans cesse : renouvelable.']),hint:'Une source non renouvelable a été formée dans le sol en des millions d’années.'});
-CHAPTER({num:4,level:'college6',theme:'energie',themeName:'6e · '+TN.energie,title:'L’énergie autour de nous',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:4,level:'c6',theme:'energie',themeName:'6e · '+TN.energie,title:'L’énergie autour de nous',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

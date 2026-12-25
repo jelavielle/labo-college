@@ -28,5 +28,5 @@ controls(S,M){return[{label:'Course',items:[{t:'Départ !',a:'go'}]},{label:'Le 
 act(a,S,M,E){if(a==='go'){S.t=0;S.run=true;return E.say('Partez !')}if(a[0]==='r'){const k=+a.slice(1),best=M.v.indexOf(Math.max(...M.v));S.ans.ok=k===best;return S.ans.ok?E.ok('Exact : '+RUN[M.ids[k]][0]+' met le moins de temps pour 20 m.'):E.err('Regarde les temps d’arrivée : le plus rapide met le moins de temps.','r')}},
 hint(){return 'Même distance pour tous : le plus rapide est celui qui arrive en premier.'},
 bilan(S){return{items:[[!!S.ans.ok,'Le plus rapide trouvé']],html:''}},demo:[['f',(S,M,B)=>{S.t=99;B.act('r'+M.v.indexOf(Math.max(...M.v)))}]]};
-CHAPTER({num:3,level:'college6',theme:'mouvement',themeName:'6e · '+TN.mouvement,title:'Décrire un mouvement',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:3,level:'c6',theme:'mouvement',themeName:'6e · '+TN.mouvement,title:'Décrire un mouvement',slides:SLIDES,exo:EXO,manip:DEF});
 }

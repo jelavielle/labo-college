@@ -36,5 +36,5 @@ act(a,S,M,E){if(a==='raz'){S.st=[];return true}if(S.st.includes('dis'))return E.
  if(!S.st.includes(a))S.st.push(a);if(a==='dis'){S.ans.ok=true;return E.ok('Bravo : décantation, filtration puis distillation donnent de l’eau pure.')}return E.say({dec:'Les plus grosses particules sont au fond.',fil:'Le filtrat est limpide, mais le sel est toujours dissous.'}[a])},
 hint(){return 'Commence par enlever les solides, termine par la technique qui sépare l’eau des espèces dissoutes.'},
 bilan(S){return{items:[[!!S.ans.ok,'Eau pure obtenue']],html:''}},demo:[['a','dec'],['a','fil'],['a','dis']]};
-CHAPTER({num:4,level:'college5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Séparer les constituants d’un mélange',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:4,level:'c5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Séparer les constituants d’un mélange',slides:SLIDES,exo:EXO,manip:DEF});
 }

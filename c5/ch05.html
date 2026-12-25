@@ -1106,7 +1106,7 @@ act(a,S,M,E){if(a==='go'){S.run=true;S.t=0;S.x=0;S.stop=null;return true}if(a===
  if(a[0]==='v'){S.ans.ok=Math.abs(+a.slice(1)-M.v)<1e-9;return S.ans.ok?E.ok('Exact : v = 2,00 m ÷ '+fr(2/M.v,2)+' s = '+fr(M.v,1)+' m/s.'):E.err('v = d ÷ t avec d = 2,00 m et la durée mesurée.','v')}},
 hint(){return 'Divise la longueur de la piste par la durée lue sur le chronomètre.'},
 bilan(S,M){return{items:[[S.stop!=null,'Durée mesurée'],[!!S.ans.ok,'Vitesse trouvée',fr(M.v,1)+' m/s']],html:''}},demo:[['f',(S,M,B)=>{S.stop=2/M.v;S.x=2;B.act('v'+M.v)}]]};
-CHAPTER({num:5,level:'college5',theme:'mouvement',themeName:'5e · '+TN.mouvement,title:'Décrire un mouvement : trajectoire et vitesse',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:5,level:'c5',theme:'mouvement',themeName:'5e · '+TN.mouvement,title:'Décrire un mouvement : trajectoire et vitesse',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

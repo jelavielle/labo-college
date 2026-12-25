@@ -36,5 +36,5 @@ act(a,S,M,E){if(a==='vide'){S.m=0;return true}if(a[0]==='a'){S.m+={a05:.5,a2:2,a
 hint(S,M){return 'Note la masse au moment où le solide commence à rester au fond, puis multiplie par 10 (100 mL → 1 L).'},
 bilan(S,M){return{items:[[S.m>M.s/10,'Solution saturée obtenue'],[!!S.ans.ok,'Solubilité trouvée',M.s+' g/L']],html:''}},
 demo:[['f',(S,M,B)=>{S.m=M.s/10+1;B.act('s'+M.s)}]]};
-CHAPTER({num:3,level:'college5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Dissolution et solubilité',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:3,level:'c5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Dissolution et solubilité',slides:SLIDES,exo:EXO,manip:DEF});
 }

@@ -28,5 +28,5 @@ act(a,S,M,E){if(a==='go'){S.run=true;S.t=0;S.t1=S.t2=null;return E.say('La voitu
  return S.ans.ok?E.ok('Exact : v = 50 ÷ '+fr(50/M.v,2)+' ≈ '+fr(M.v,1)+' m/s ≈ '+fr(kmh,0)+' km/h.'):E.err('Calcule v = 50 m ÷ durée, puis multiplie par 3,6.','v')},
 hint(){return 'v (m/s) = 50 ÷ durée ; v (km/h) = v (m/s) × 3,6.'},
 bilan(S,M){return{items:[[S.t2!=null,'Durée mesurée'],[!!S.ans.ok,'Bonne conclusion',fr(M.v*3.6,0)+' km/h']],html:''}},demo:[['f',(S,M,B)=>{S.t1=0;S.t2=50/M.v;B.act(M.v*3.6<=50?'ok1':'ok0')}]]};
-CHAPTER({num:5,level:'college4',theme:'mouvement',themeName:'4e · '+TN.mouvement,title:'Vitesse et relativité du mouvement',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:5,level:'c4',theme:'mouvement',themeName:'4e · '+TN.mouvement,title:'Vitesse et relativité du mouvement',slides:SLIDES,exo:EXO,manip:DEF});
 }

@@ -21,5 +21,5 @@ const EXO={vars:()=>({m:PICK([0,1,2,3,4,5,6,8])}),stages:[
  QE(['Reconnaître un mélange homogène ou hétérogène.','Expliquer ce qu’est une dissolution.','Séparer par filtration.'],'Dans <b>Manipuler</b>, trie des mélanges de la vie courante.',()=>homo(1))]};
 const DEF=SORTER({title:'Trier des mélanges',mission:'classe chaque mélange : homogène ou hétérogène ?',bins:['homogène','hétérogène'],colors:['var(--ondes)','var(--matiere)'],n:8,
  items:MX.map(([t,b])=>[t,b,b?'Ici on distingue plusieurs constituants : hétérogène.':'On ne distingue qu’un seul constituant à l’œil nu : homogène.']),hint:'Regarde si tu distingues plusieurs parties à l’œil nu (bulles, grains, gouttes…).'});
-CHAPTER({num:2,level:'college6',theme:'matiere',themeName:'6e · '+TN.matiere,title:'Mélanges et solutions',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:2,level:'c6',theme:'matiere',themeName:'6e · '+TN.matiere,title:'Mélanges et solutions',slides:SLIDES,exo:EXO,manip:DEF});
 }

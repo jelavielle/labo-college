@@ -37,5 +37,5 @@ act(a,S,M,E){const D=DEV[M.d];if(a==='raz'){S.inp=null;S.out=[];S.ans={};return 
 hint(S,M){return 'Presque tous les convertisseurs chauffent un peu : il y a souvent de l’énergie thermique perdue.'},
 bilan(S){return{items:[[!!S.ans.ok,'Chaîne énergétique correcte']],html:''}},
 demo:[['f',(S,M,B)=>{const D=DEV[M.d];B.act('i'+D.in);D.o.forEach(o=>B.act('o'+o[0]));B.act('valid')}]]};
-CHAPTER({num:6,level:'college5',theme:'energie',themeName:'5e · '+TN.energie,title:'Sources et formes d’énergie',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:6,level:'c5',theme:'energie',themeName:'5e · '+TN.energie,title:'Sources et formes d’énergie',slides:SLIDES,exo:EXO,manip:DEF});
 }

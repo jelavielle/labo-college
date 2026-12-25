@@ -32,5 +32,5 @@ act(a,S,M,E){const Z=SIT[M.s];if(a[0]==='d'){S.d=a[1];return true}if(a==='v-'){S
  if(a==='go'){if(!S.d)return E.say('Choisis d’abord un sens.');if(S.d!==Z.d)return E.err('Le sens n’est pas le bon : relis la situation.','d');if(S.v!==Z.v)return E.err('La longueur ne correspond pas à la valeur : 1 carreau = 1 N.','v');S.ans.ok=true;return E.ok('Bravo : la force est bien représentée.')}},
 hint(){return 'Une force a un point d’application, une direction, un sens et une valeur (la longueur de la flèche).'},
 bilan(S){return{items:[[!!S.ans.ok,'Force correctement représentée']],html:''}},demo:[['f',(S,M,B)=>{const Z=SIT[M.s];B.act('d'+Z.d);S.v=Z.v;B.act('go')}]]};
-CHAPTER({num:6,level:'college4',theme:'mouvement',themeName:'4e · '+TN.mouvement,title:'Forces et actions mécaniques',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:6,level:'c4',theme:'mouvement',themeName:'4e · '+TN.mouvement,title:'Forces et actions mécaniques',slides:SLIDES,exo:EXO,manip:DEF});
 }

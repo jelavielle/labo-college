@@ -30,5 +30,5 @@ act(a,S,M,E){if(a==='ok'){const H=40*400/(S.d-60);S.ans.ok=Math.abs(H-M.H)<=5;re
  S.d=Math.max(110,Math.min(440,S.d+(+a)));return true},
 hint(S,M){return 'Plus l’objet est près de la lampe, plus son ombre est grande.'},
 bilan(S){return{items:[[!!S.ans.ok,'Ombre de la bonne taille']],html:''}},demo:[['f',(S,M,B)=>{S.d=60+40*400/M.H;B.act('ok')}]]};
-CHAPTER({num:8,level:'college5',theme:'ondes',themeName:'5e · '+TN.ondes,title:'La lumière : sources et propagation',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:8,level:'c5',theme:'ondes',themeName:'5e · '+TN.ondes,title:'La lumière : sources et propagation',slides:SLIDES,exo:EXO,manip:DEF});
 }

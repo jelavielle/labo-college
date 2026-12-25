@@ -25,6 +25,12 @@ for lv in C['levels']:
 def acts(lv,n):
     if (lv,n) not in pages:return []
     s=open(f'{OUT}/{lv}/{n}.html').read();out=[]
+    if 'CHAPTER({num:' in s:
+        call=s[s.rindex('CHAPTER({num:'):];call=call[:call.index('});')]
+        out=[['exo','Exercice guidé',f'{lv}/{n}.html#exercice']] if 'exo:' in call else []
+        if 'exo2:' in call:out.append(['exo','Entraîne-toi',f'{lv}/{n}.html#entraine'])
+        if 'manip:' in call:out.append(['manip','Paillasse : Manipuler',f'{lv}/{n}.html#paillasse'])
+        return out
     for tid,lab,ty in re.findall(r"\{id:'([\w-]+)',label:'([^']+)',type:'(\w+)'",s):
         lab=re.sub(r'\s*[🖐🎲]','',lab).strip()
         if ty=='slides' and tid!='cours':out.append(['anim','Animation : '+lab,f'{lv}/{n}.html#{tid}'])

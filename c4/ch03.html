@@ -1103,7 +1103,7 @@ act(a,S,M,E){if(a==='m'){S.m=true;S.in=false;S.wm=1;return E.say('Masse : '+fr(M
  if(a[0]==='k'){const i=+a.slice(1);if(!S.wm||!S.wv)return E.say('Fais d’abord les deux mesures.');S.ans.ok=i===M.k;return S.ans.ok?E.ok('Exact : ρ = '+fr(MAT[M.k][1]*M.V,1)+' ÷ '+M.V+' = '+fr(MAT[M.k][1],1)+' g/cm³ : '+MAT[M.k][0]+'.'):E.err('Calcule ρ = m ÷ V et compare au tableau.','k')}},
 hint(){return 'Volume du bloc = niveau avec le bloc − 40 mL. Puis ρ = m ÷ V.'},
 bilan(S,M){return{items:[[!!(S.wm&&S.wv),'Masse et volume mesurés'],[!!S.ans.ok,'Matière identifiée',MAT[M.k][0]]],html:''}},demo:[['a','m'],['a','in'],['f',(S,M,B)=>B.act('k'+M.k)]]};
-CHAPTER({num:3,level:'college4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'La masse volumique',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:3,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'La masse volumique',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

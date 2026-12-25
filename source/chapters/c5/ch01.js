@@ -80,7 +80,7 @@ act(a,S,M,E){if(a==='heat'){S.on=!S.on;return E.say(S.on?'Chauffage allumé : re
 hint(S,M){if(!S.on&&!S.pts.length)return 'Allume le chauffage, puis clique sur « Relever θ » toutes les 30 s environ.';if(S.pts.length<8)return 'Continue tes relevés : il en faut au moins 8.';return 'Le palier est la partie horizontale : la température ne bouge plus pendant la fusion.'},
 bilan(S,M,E){return{items:[[S.pts.length>=8,'Au moins 8 relevés'],[S.pts.filter(q=>Math.abs(q[1]-M.tf)<.05).length>=2,'Palier observé'],[!!S.ans.ok,'Température de fusion trouvée',fr(M.tf,1)+' °C']],html:'<p class="small">Un palier de température pendant un changement d’état : c’est un corps pur.</p>'}},
 demo:[['a','heat'],['f',(S,M)=>{for(let i=0;i<10;i++){S.t+=60;DEF.tick(2,S,M);S.pts.push([S.t/60,DEF.temp(S,M)])}}],['f',(S,M,B)=>B.act('tf_'+M.tf)]]};
-window.CHAP={num:1,level:'college5',drill:'none',chip:'1',theme:'matiere',themeName:'5e · Organisation et transformations de la matière',title:'États de la matière et changements d’état',tabs:[
+window.CHAP={num:1,level:'c5',drill:'none',chip:'1',theme:'matiere',themeName:'5e · Organisation et transformations de la matière',title:'États de la matière et changements d’état',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};

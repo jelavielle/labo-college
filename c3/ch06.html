@@ -1071,7 +1071,7 @@ act(a,S,M,E){if(a==='on'){S.on=!S.on;return E.say(S.on?'Générateur allumé.':'
 hint(S,M){if(!S.on)return 'Allume le générateur, choisis une tension, puis clique sur « Relever U et I ».';if(S.pts.length<5)return 'Change la tension et refais une mesure : il en faut au moins 5.';return 'Prends un point : R = U ÷ I. Attention, I en ampères (mA ÷ 1 000).'},
 bilan(S,M,E){return{items:[[S.pts.length>=5,'Au moins 5 mesures'],[!!S.ans.ok,'Valeur de R trouvée','R = '+M.R+' Ω']],html:'<p class="small">La caractéristique d’une résistance est une droite qui passe par l’origine : U = R × I.</p>'}},
 demo:[['a','on'],['a','p'],['a','p'],['a','rec'],['a','p'],['a','p'],['a','rec'],['a','p'],['a','p'],['a','rec'],['a','p'],['a','p'],['a','rec'],['a','p'],['a','p'],['a','rec'],['f',(S,M,B)=>B.act('r_'+M.R)]]};
-window.CHAP={num:6,level:'college3',drill:'none',chip:'6',theme:'energie',themeName:'3e · L’énergie et ses conversions',title:'Résistance et loi d’Ohm',tabs:[
+window.CHAP={num:6,level:'c3',drill:'none',chip:'6',theme:'energie',themeName:'3e · L’énergie et ses conversions',title:'Résistance et loi d’Ohm',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};

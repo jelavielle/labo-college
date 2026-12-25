@@ -24,5 +24,5 @@ act(a,S,M,E){if(a==='mG'){S.at='G';S.g=1;return E.say('U(pile) = '+fr(M.UG,1)+' 
  if(a[0]==='u'){if(!S.g||!S.l)return E.say('Fais d’abord les deux mesures.');S.ans.ok=Math.abs(+a.slice(1)-M.U2)<1e-6;return S.ans.ok?E.ok('Exact : U₂ = '+fr(M.UG,1)+' − '+fr(M.U1,1)+' = '+fr(M.U2,1)+' V.'):E.err('En série : U pile = U₁ + U₂.','u')}},
 hint(){return 'U₂ = U pile − U₁.'},
 bilan(S,M){return{items:[[!!(S.g&&S.l),'Deux tensions mesurées'],[!!S.ans.ok,'U₂ déduite',fr(M.U2,1)+' V']],html:''}},demo:[['a','mG'],['a','mL1'],['f',(S,M,B)=>B.act('u'+M.U2)]]};
-CHAPTER({num:7,level:'college4',theme:'energie',themeName:'4e · '+TN.energie,title:'Intensité et tension : les lois des circuits',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:7,level:'c4',theme:'energie',themeName:'4e · '+TN.energie,title:'Intensité et tension : les lois des circuits',slides:SLIDES,exo:EXO,manip:DEF});
 }

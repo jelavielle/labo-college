@@ -29,5 +29,5 @@ act(a,S,M,E){if(a==='go'){S.t=0;S.stop=null;return E.say('Le son part vers la fa
  if(a[0]==='d'){const x=+a.slice(1);S.ans.ok=x===M.d;return S.ans.ok?E.ok('Exact : 340 × '+fr(2*M.d/340,2)+' ÷ 2 = '+M.d+' m.'):x===2*M.d?E.err('C’est la distance aller-retour : divise par 2.','d'):E.err('d = 340 × t ÷ 2.','d')}},
 hint(){return 'Le son fait l’aller et le retour : on divise par 2.'},
 bilan(S,M){return{items:[[S.stop!=null,'Durée mesurée'],[!!S.ans.ok,'Distance trouvée',M.d+' m']],html:''}},demo:[['f',(S,M,B)=>{S.stop=2*M.d/340;B.act('d'+M.d)}]]};
-CHAPTER({num:8,level:'college4',theme:'ondes',themeName:'4e · '+TN.ondes,title:'Le son : émission, propagation, vitesse',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:8,level:'c4',theme:'ondes',themeName:'4e · '+TN.ondes,title:'Le son : émission, propagation, vitesse',slides:SLIDES,exo:EXO,manip:DEF});
 }

@@ -1108,7 +1108,7 @@ act(a,S,M,E){const R=RX[M.r];if(a[0]==='+'||a[0]==='-'){const i=+a.slice(1);S.c[
   const best=R.c,ratio=S.c[0]/best[0];if(!S.c.every((c,i)=>c===best[i]))return E.err('C’est ajusté, mais on cherche les plus petits nombres entiers possibles.','min');S.ans.ok=true;return E.ok('Bravo : équation ajustée !')}},
 hint(S,M){return 'Commence par l’atome qui n’apparaît que dans une espèce de chaque côté, garde l’oxygène pour la fin.'},
 bilan(S){return{items:[[!!S.ans.ok,'Équation ajustée']],html:''}},demo:[['f',(S,M,B)=>{S.c=RX[M.r].c.slice();B.act('go')}]]};
-CHAPTER({num:2,level:'college4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Les transformations chimiques',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:2,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Les transformations chimiques',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

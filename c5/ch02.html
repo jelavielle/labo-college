@@ -1119,7 +1119,7 @@ act(a,S,M,E){if(a[0]==='s'){S.sel=+a[1];return true}const f=M.o[S.sel];S.tests[S
 hint(S,M){return 'L’eau distillée bleuit le sulfate de cuivre et ne laisse pas de résidu. L’alcool s’évapore sans résidu mais ne bleuit pas le sulfate.'},
 bilan(S,M){return{items:[[Object.keys(S.tests).length>=3,'Plusieurs flacons testés'],[!!S.ans.ok,'Eau distillée retrouvée','flacon '+'ABCD'[M.o.indexOf(0)]]],html:'<p class="small">Corps pur : une seule espèce chimique, aucun résidu à l’évaporation.</p>'}},
 demo:[['f',(S,M,B)=>{for(let i=0;i<4;i++){B.act('s'+i);B.act('cu');B.act('ev')}B.act('r'+M.o.indexOf(0))}]]};
-CHAPTER({num:2,level:'college5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Corps purs et mélanges',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:2,level:'c5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Corps purs et mélanges',slides:SLIDES,exo:EXO,manip:DEF});
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

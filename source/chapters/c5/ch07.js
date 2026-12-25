@@ -29,5 +29,5 @@ act(a,S,M,E){if(a==='m0'||a==='m1'){S.m=+a[1];S.on1=S.on2=1;return true}if(a==='
  if(a==='ok'){S.ans.ok=S.m===M.want;return S.ans.ok?E.ok(M.want?'Exact : en dérivation, chaque lampe a sa propre branche.':'Exact : en série, une seule boucle ; une lampe dévissée ouvre tout le circuit.'):E.err('Teste en dévissant une lampe : le résultat correspond-il à la mission ?','m')}},
 hint(S,M){return 'En série, une seule boucle. En dérivation, plusieurs boucles indépendantes.'},
 bilan(S){return{items:[[!!S.tested,'Montage testé'],[!!S.ans.ok,'Bon montage choisi']],html:''}},demo:[['f',(S,M,B)=>{B.act('m'+M.want);B.act('l1');B.act('l1');B.act('ok')}]]};
-CHAPTER({num:7,level:'college5',theme:'energie',themeName:'5e · '+TN.energie,title:'Le circuit électrique : série et dérivation',slides:SLIDES,exo:EXO,manip:DEF});
+CHAPTER({num:7,level:'c5',theme:'energie',themeName:'5e · '+TN.energie,title:'Le circuit électrique : série et dérivation',slides:SLIDES,exo:EXO,manip:DEF});
 }
