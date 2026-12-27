@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidéos animées · Labo Collège</title>
+<meta name="claude:search" content="Galerie de courtes vidéos animées de physique-chimie du collège (6e, 5e, 4e, 3e, panneau maths et brevet), rangées par niveau et par chapitre. Pour chaque chapitre : rappels de maths, rappels des années précédentes et parties du cours, à regarder en ligne. Fond sombre, formules animées dans l’esprit des vidéos de vulgarisation mathématique.">
+<style>
+:root{color-scheme:dark;--bg:#0e1117;--card:#161b24;--ink:#e8ecf1;--mut:#8b95a3;--bleu:#58c4dd;--jaune:#ffff00;--line:#262e3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+</style>
+</head>
+<body>
+<style>
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600}
+h1 b{color:var(--jaune);font-weight:600}
+header p{margin:0;color:var(--mut);max-width:70ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bleu);color:#0e1117;border-color:var(--bleu);font-weight:600}
+</style>
+<header class="wrap">
+<h1>Vidéos animées · <b id="lvname">6e</b></h1>
+<p>Pour chaque chapitre : d’abord les rappels de maths et des années précédentes, puis le cours découpé en courtes vidéos.</p>
+</header>
+<nav class="wrap" id="lv"></nav>
+<nav class="wrap" id="nav" style="top:62px"></nav>
+<style>
+main{padding:26px 0 60px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 4px}
+.kick{color:var(--bleu);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.card div{padding:10px 14px 14px}
+.card small{color:var(--mut);display:block;font-size:13px}
+.card b{font-weight:600;font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.nav2 a{color:var(--bleu);text-decoration:none;padding:10px 0;min-height:44px}
+</style>
+<main class="wrap" id="main"></main>
+<script>
+{
+const D=[{"k": "c6", "n": "6e", "ch": [{"id": "01", "l": 1, "t": "La matière qui nous entoure : états, masse et volume", "v": [["K601V1", "Rappels de l’école : solide, liquide, gaz"], ["K601V2", "La masse et le volume"], ["K601V3", "Mesurer un volume et une masse"]]}, {"id": "02", "l": 2, "t": "Mélanges et solutions", "v": [["K602V1", "Rappels de l’école : l’eau et ses mélanges"], ["K602V2", "Mélanges homogènes et hétérogènes"], ["K602V3", "Dissoudre et filtrer"]]}, {"id": "03", "l": 3, "t": "Décrire un mouvement", "v": [["K603V1", "Rappels de maths : lire une durée et une distance"], ["K603V2", "Trajectoire et vitesse"], ["K603V3", "Mouvements rectilignes et circulaires"]]}, {"id": "04", "l": 4, "t": "L’énergie autour de nous", "v": [["K604V1", "Rappels de l’école : se chauffer, s’éclairer, se déplacer"], ["K604V2", "Les sources d’énergie"], ["K604V3", "Les chaînes d’énergie"]]}, {"id": "05", "l": 5, "t": "Lumière et son : des signaux", "v": [["K605V1", "Rappels de l’école : voir et entendre"], ["K605V2", "La lumière se propage en ligne droite"], ["K605V3", "Le son a besoin d’un milieu"]]}]}, {"k": "c5", "n": "5e", "ch": [{"id": "01", "l": 1, "t": "États de la matière et changements d’état", "v": [["K501V1", "Rappels de 6e : les trois états"], ["K501V2", "Les changements d’état"], ["K501V3", "Le palier de température"]]}, {"id": "02", "l": 2, "t": "Corps purs et mélanges", "v": [["K502V1", "Rappels de 6e : mélanges"], ["K502V2", "Corps pur ou mélange ?"], ["K502V3", "Tests de reconnaissance"]]}, {"id": "03", "l": 3, "t": "Dissolution et solubilité", "v": [["K503V1", "Rappels de 6e : dissoudre"], ["K503V2", "Dissolution et conservation de la masse"], ["K503V3", "Solubilité et saturation"]]}, {"id": "04", "l": 4, "t": "Séparer les constituants d’un mélange", "v": [["K504V1", "Rappels : mélanges hétérogènes"], ["K504V2", "Décantation et filtration"], ["K504V3", "La distillation"]]}, {"id": "05", "l": 5, "t": "Décrire un mouvement : trajectoire et vitesse", "v": [["K505V1", "Rappels de maths : vitesse et conversions"], ["K505V2", "Calculer une vitesse moyenne"], ["K505V3", "Mouvement uniforme, accéléré, ralenti"]]}, {"id": "06", "l": 6, "t": "Sources et formes d’énergie", "v": [["K506V1", "Rappels de 6e : sources d’énergie"], ["K506V2", "Formes et conversions d’énergie"], ["K506V3", "Énergies renouvelables ou non"]]}, {"id": "07", "l": 7, "t": "Le circuit électrique : série et dérivation", "v": [["K507V1", "Rappels : le circuit simple"], ["K507V2", "Circuit en série"], ["K507V3", "Circuit en dérivation"]]}, {"id": "08", "l": 8, "t": "La lumière : sources et propagation", "v": [["K508V1", "Rappels de 6e : propagation de la lumière"], ["K508V2", "Sources primaires et objets diffusants"], ["K508V3", "Ombres et vitesse de la lumière"]]}]}, {"k": "c4", "n": "4e", "ch": [{"id": "01", "l": 1, "t": "Molécules et atomes", "v": [["K401V1", "Rappels de 5e : Corps purs et mélanges"], ["K401V2", "Molécules et atomes"], ["K401V3", "Expliquer les états"]]}, {"id": "02", "l": 2, "t": "Les transformations chimiques", "v": [["K402V1", "Rappels de 5e : Changements d'état"], ["K402V2", "Transformation chimique"], ["K402V3", "Équilibrer une équation"]]}, {"id": "03", "l": 3, "t": "La masse volumique", "v": [["K403V1", "Rappels de maths : Diviser et convertir"], ["K403V2", "La masse volumique"], ["K403V3", "Flotter ou couler"]]}, {"id": "04", "l": 4, "t": "Acides, bases et pH", "v": [["K404V1", "Rappels : Solutions"], ["K404V2", "L'échelle de pH"], ["K404V3", "Ions et dilution"]]}, {"id": "05", "l": 5, "t": "Vitesse et relativité du mouvement", "v": [["K405V1", "Rappels de 5e : Vitesse"], ["K405V2", "Relativité du mouvement"], ["K405V3", "Calculer une vitesse"]]}, {"id": "06", "l": 6, "t": "Forces et actions mécaniques", "v": [["K406V1", "Rappels : Actions"], ["K406V2", "Actions de contact et à distance"], ["K406V3", "Représenter une force"]]}, {"id": "07", "l": 7, "t": "Intensité et tension : les lois des circuits", "v": [["K407V1", "Rappels de 5e : Série et dérivation"], ["K407V2", "L'intensité"], ["K407V3", "La tension"]]}, {"id": "08", "l": 8, "t": "Le son : émission, propagation, vitesse", "v": [["K408V1", "Rappels de 6e : Le son"], ["K408V2", "Vitesse du son"], ["K408V3", "Fréquence et niveau sonore"]]}]}, {"k": "c3", "n": "3e", "ch": [{"id": "01", "l": 1, "t": "Structure de l’atome et ions", "v": [["K301V1", "Rappels de 4e : Molécules et atomes"], ["K301V2", "Structure de l'atome"], ["K301V3", "Les ions"]]}, {"id": "02", "l": 2, "t": "Identifier des ions, acides et métaux", "v": [["K302V1", "Rappels de 4e : Le pH"], ["K302V2", "Tests d'ions"], ["K302V3", "Acides et métaux"]]}, {"id": "03", "l": 3, "t": "L’Univers et ses éléments chimiques", "v": [["K303V1", "Rappels : Les atomes"], ["K303V2", "L'Univers et ses éléments"], ["K303V3", "Les distances dans l'Univers"]]}, {"id": "04", "l": 4, "t": "Poids, masse et gravitation", "v": [["K304V1", "Rappels de 4e : Les forces"], ["K304V2", "Poids et masse"], ["K304V3", "La gravitation"]]}, {"id": "05", "l": 5, "t": "Énergie cinétique et énergie de position", "v": [["K305V1", "Rappels de maths : Carré d'un nombre"], ["K305V2", "Énergie cinétique"], ["K305V3", "Énergie de position"]]}, {"id": "06", "l": 6, "t": "Résistance et loi d’Ohm", "v": [["K306V1", "Rappels de 4e : Tension et intensité"], ["K306V2", "La résistance"], ["K306V3", "La loi d'Ohm"]]}, {"id": "07", "l": 7, "t": "Puissance et énergie électriques", "v": [["K307V1", "Rappels : La loi d'Ohm"], ["K307V2", "La puissance électrique"], ["K307V3", "L'énergie électrique"]]}, {"id": "08", "l": 8, "t": "Signaux lumineux et sonores pour communiquer", "v": [["K308V1", "Rappels : Lumière et son"], ["K308V2", "Émettre et recevoir un signal"], ["K308V3", "Fréquences et sécurité"]]}]}, {"k": "maths", "n": "Panneau maths", "ch": [{"id": "01", "l": "Maths 1", "t": "Proportionnalité et produit en croix", "v": [["KM01V1", "La proportionnalité"], ["KM01V2", "Le produit en croix"]]}, {"id": "02", "l": "Maths 2", "t": "Conversions", "v": [["KM02V1", "Les conversions"]]}, {"id": "03", "l": "Maths 3", "t": "Isoler une grandeur", "v": [["KM03V1", "Isoler une grandeur dans une formule"]]}]}, {"k": "dnb", "n": "Brevet", "ch": [{"id": "01", "l": "Méthode", "t": "Rédiger une réponse au brevet", "v": [["KB01V1", "Rédiger une réponse"]]}]}];
+const lv=document.getElementById('lv'),nav=document.getElementById('nav'),main=document.getElementById('main'),lvn=document.getElementById('lvname');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=t=>t.startsWith('Rappels de maths')?'Rappels de maths':t.startsWith('Rappels du')?'Rappels':t.startsWith('Rappels')?'Rappels des années précédentes':'Cours';
+const lab=c=>typeof c.l==='number'?'Ch. '+c.l:c.l;
+function show(){
+  const h=location.hash.slice(1);let L=D.find(x=>h.startsWith(x.k+'-'))||D.find(x=>x.k===h)||D[0];
+  let i=Math.max(0,L.ch.findIndex(c=>L.k+'-'+c.id===h));const c=L.ch[i];
+  lvn.textContent=L.n;
+  lv.innerHTML=D.map(x=>`<a href="#${x.k}-${x.ch[0].id}"${x===L?' aria-current="page"':''}>${esc(x.n)}</a>`).join('');
+  nav.innerHTML=L.ch.map(x=>`<a href="#${L.k}-${x.id}"${x===c?' aria-current="page"':''}>${esc(lab(x))}</a>`).join('');
+  nav.querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
+  main.innerHTML=`<h2>${esc(typeof c.l==='number'?'Chapitre '+c.l:c.l)} · ${esc(c.t)}</h2><p class="kick">${esc(L.n)} · ${c.v.length} vidéo${c.v.length>1?'s':''}</p><div class="grid">`+
+   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="v/${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
+   `<div class="nav2">${i>0?`<a href="#${L.k}-${L.ch[i-1].id}">← ${esc(lab(L.ch[i-1]))}</a>`:'<span></span>'}${i<L.ch.length-1?`<a href="#${L.k}-${L.ch[i+1].id}">${esc(lab(L.ch[i+1]))} →</a>`:''}</div>`;
+}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}
+</script>
+</body>
+</html>
