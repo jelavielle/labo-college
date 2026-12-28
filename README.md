@@ -21,5 +21,5 @@ Site réalisé par M. Lavielle avec l'aide de Claude, l'IA d'Anthropic (https://
 
 Pour contribuer :
 
-- Flashcards : `source/flash/data/college.txt`, avec une carte par ligne au format `question :: réponse`. Régénérer ensuite avec `python3 source/flash/mkflash.py college flash`.
+- Flashcards : `source/flash/data/college.txt`, avec une carte par ligne au format `question :: réponse` ; les formules s’écrivent en LaTeX entre `$…$` (vecteurs : `\overrightarrow{F}`), rendues par KaTeX à la génération (installer une fois avec `npm install` dans `source/flash`, Node requis). Régénérer ensuite avec `python3 source/flash/mkflash.py college flash`.
 - Vidéos : scripts Manim dans `source/videos/`.

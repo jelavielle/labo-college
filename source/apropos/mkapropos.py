@@ -5,7 +5,7 @@ LY = site == 'lycee'
 NOM = 'Labo Lycée Langevin' if LY else 'Labo Collège'
 DEPOT = 'labo-lycee-langevin' if LY else 'labo-college'
 A = lambda url, txt=None: f'<a href="{url}" rel="noopener">{txt or url.replace("https://", "")}</a>'
-libs = [('three.js', 'MIT', 'https://github.com/mrdoob/three.js', 'scènes 3D et animations')]
+libs = [('three.js', 'MIT', 'https://github.com/mrdoob/three.js', 'scènes 3D et animations'), ('KaTeX', 'MIT', 'https://github.com/KaTeX/KaTeX', 'écriture des formules et des vecteurs dans les flashcards')]
 if LY:
     libs += [('PDF.js', 'Apache 2.0', 'https://github.com/mozilla/pdf.js', 'liseuse des documents PDF'),
              ('Pyodide', 'MPL 2.0', 'https://github.com/pyodide/pyodide', 'Python dans le navigateur, pour les codes du programme'),
