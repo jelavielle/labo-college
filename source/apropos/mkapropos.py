@@ -20,7 +20,7 @@ outils = [('Python 3', 'https://github.com/python/cpython', 'génère toutes les
           ('Playwright', 'https://github.com/microsoft/playwright', 'tests automatiques des pages avant publication')]
 skills = [('manimce-best-practices', 'https://github.com/adithya-s-k/manim_skill', 'bonnes pratiques Manim Community, pour écrire les vidéos'),
           ('Scientific Agent Skills', 'https://github.com/K-Dense-AI/scientific-agent-skills', 'bibliothèque de skills scientifiques (Python, tracés, unités et incertitudes)'),
-          ('Skills de M. Lavielle : tppc, dspc, differenciationpc, collempsi, animpc, datapc', ('skills/' if LY else 'https://jerlav.forge.apps.education.fr/labo-lycee-langevin/skills/'), 'fiches de TP, DS corrigés, différenciation, colles de MPSI, animations Python, exploitation de données ; partagés sous licence CC BY-SA 4.0')]
+          ('Skills de M. Lavielle : tppc, dspc, differenciationpc, animpc, datapc', ('skills/' if LY else 'https://jerlav.forge.apps.education.fr/labo-lycee-langevin/skills/'), 'fiches de TP, DS corrigés, différenciation, animations Python, exploitation de données ; partagés sous licence CC BY-SA 4.0')]
 row = lambda cells: '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
 html = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
