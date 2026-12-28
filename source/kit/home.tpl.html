@@ -58,7 +58,7 @@ footer{color:var(--mut);font-size:14px;margin-top:36px}
 <script>
 {
 const DATA=__DATA__,TH=__TH__,LN=__LN__,GR=__GR__,SUBL=__SUBL__,FAM=__FAM__,EXTRA=__EXTRA__,GOF=l=>Object.keys(GR).find(k=>GR[k].includes(l)),KICK='__KICK__';
-const g=document.getElementById('grid');let D=[],LV='__DEF__';
+const g=document.getElementById('grid');let D=[],LV='__DEF__';const VIDS=__VIDS__;const FLC=__FLC__;
 function render(l){LV=l;D=DATA[l];const G=GOF(l);document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===G));try{localStorage.setItem('niv_'+G,l)}catch(e){}
  const sb=document.getElementById('sub');sb.innerHTML=GR[G].length>1?GR[G].map(k=>`<button role="tab" data-l="${k}" aria-selected="${k===l}">${SUBL[k]}</button>`).join(''):'';sb.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.l));
  document.getElementById('kick').textContent=KICK.replace('{niveau}',LN[l]);try{localStorage.setItem('niveau',l)}catch(e){};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
@@ -68,7 +68,7 @@ function render(l){LV=l;D=DATA[l];const G=GOF(l);document.querySelectorAll('.lv 
 const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
 function open(i){const c=D[i];win.style.setProperty('--acc',`var(--${c.th})`);const A=c.acts||[],sec=(k,t,f)=>A.filter(x=>x[0]===k).length?`<p class="th" style="margin:14px 2px 4px">${t}</p>`+A.filter(x=>x[0]===k).map(x=>`<a class="item" href="${x[2]}">${f(x[1])} <span>→</span></a>`).join(''):'';
  win.innerHTML=`<div class="head"><span class="n num">${c.n}</span><div><div class="th">${LN[LV]}${c.fam?' · '+(FAM[c.fam]||c.fam):''} · ${TH[c.th]} · Chapitre ${c.n}</div><h2 id="wt">${c.t}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
- `<a class="item big" href="${c.page}">Cours animé <span>→</span></a>`+sec('manip','Manipuler',t=>t.replace('Paillasse : ',''))+sec('anim','Animations',t=>t.replace('Animation : ',''))+sec('exo','S’exercer',t=>t);
+ `<a class="item big" href="${c.page}">Cours animé <span>→</span></a>`+sec('manip','Manipuler',t=>t.replace('Paillasse : ',''))+sec('anim','Animations',t=>t.replace('Animation : ',''))+sec('exo','S’exercer',t=>t)+(((VIDS[LV]||{})[String(c.n).padStart(2,'0')])?`<p class="th" style="margin:14px 2px 4px">Vidéos animées</p><a class="item" href="videos/index.html#${LV}-${String(c.n).padStart(2,'0')}">Rappels et cours en vidéo <span>Voir →</span></a>`:'')+(((FLC[LV]||{})[String(c.n).padStart(2,'0')])?`<p class="th" style="margin:14px 2px 4px">Flashcards</p><a class="item" href="flash/index.html#${LV}-${String(c.n).padStart(2,'0')}">Réviser l’essentiel en ${FLC[LV][String(c.n).padStart(2,'0')]} cartes <span>Réviser →</span></a>`:'');
  win.querySelector('.x').onclick=close;ov.classList.add('on');win.querySelector('a,button').focus()}
 function close(){ov.classList.remove('on');last&&last.focus()}
 document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{const G=b.dataset.g;let l=null;try{l=localStorage.getItem('niv_'+G)}catch(e){}render(GR[G].includes(l)?l:GR[G][0])});

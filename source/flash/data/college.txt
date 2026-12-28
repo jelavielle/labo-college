@@ -1,0 +1,247 @@
+#> c6
+## 01 | La matière qui nous entoure : états, masse et volume
+Les trois états de la matière :: Solide, liquide, gaz.
+Un solide a-t-il une forme propre ? :: Oui : il garde sa forme.
+Un liquide prend la forme… :: du récipient ; sa surface libre est plane et horizontale.
+Un gaz occupe… :: tout l’espace disponible.
+Avec quoi mesure-t-on une masse ? :: Avec une balance, en grammes (g) ou kilogrammes (kg).
+Avec quoi mesure-t-on le volume d’un liquide ? :: Avec une éprouvette graduée, en mL ou L.
+Comment lire le volume dans une éprouvette ? :: Œil à la hauteur du bas du ménisque.
+1 L = … mL :: 1 L = 1 000 mL
+## 02 | Mélanges et solutions
+Mélange homogène :: On ne distingue qu’une seule phase (ex. eau salée).
+Mélange hétérogène :: On distingue plusieurs constituants (ex. eau boueuse).
+Que devient le sucre dissous dans l’eau ? :: Il n’est plus visible mais il est toujours là.
+Comment séparer de l’eau et du sable ? :: Par décantation puis filtration.
+Le filtrat d’une filtration est… :: le liquide limpide récupéré sous le filtre.
+L’eau est-elle toujours potable si elle est limpide ? :: Non : elle peut contenir des espèces dissoutes ou des microbes.
+## 03 | Décrire un mouvement
+Trajectoire :: Ligne formée par les positions successives de l’objet.
+Trajectoire rectiligne / circulaire :: Une droite / un cercle.
+Vitesse :: v = d / t
+Unités de vitesse :: m/s ou km/h.
+Mouvement uniforme :: La vitesse ne change pas.
+Mouvement accéléré :: La vitesse augmente.
+## 04 | L’énergie autour de nous
+Sources d’énergie renouvelables :: Soleil, vent, eau qui coule, biomasse, géothermie.
+Sources non renouvelables :: Pétrole, gaz, charbon, uranium.
+Quelle énergie possède un objet en mouvement ? :: De l’énergie de mouvement (cinétique).
+Dans une lampe, l’énergie électrique devient… :: de la lumière et de la chaleur.
+Économiser l’énergie :: Éteindre les appareils, isoler les maisons, préférer les transports doux.
+## 05 | Lumière et son : des signaux
+Source primaire de lumière :: Objet qui produit sa propre lumière (Soleil, lampe).
+Objet diffusant :: Objet qui renvoie la lumière qu’il reçoit.
+Propagation de la lumière :: En ligne droite dans un milieu homogène.
+Ombre portée :: Zone non éclairée derrière un objet opaque.
+Origine d’un son :: La vibration d’un objet.
+Le son se propage-t-il dans le vide ? :: Non, il a besoin de matière.
+#> c5
+## 01 | États de la matière et changements d’état
+Fusion :: Passage de l’état solide à l’état liquide.
+Solidification :: Passage de l’état liquide à l’état solide.
+Vaporisation :: Passage de l’état liquide à l’état gazeux.
+Liquéfaction (condensation) :: Passage de l’état gazeux à l’état liquide.
+Température de fusion de l’eau :: 0 °C
+Température d’ébullition de l’eau (pression normale) :: 100 °C
+Que fait la température pendant un changement d’état d’un corps pur ? :: Elle reste constante : c’est un palier.
+La masse change-t-elle lors d’un changement d’état ? :: Non, elle se conserve (le volume peut changer).
+## 02 | Corps purs et mélanges
+Corps pur :: Constitué d’une seule espèce chimique.
+Mélange :: Constitué de plusieurs espèces chimiques.
+Test de l’eau :: Le sulfate de cuivre anhydre blanc devient bleu.
+Test du dioxyde de carbone :: L’eau de chaux se trouble.
+L’eau du robinet est-elle un corps pur ? :: Non, elle contient des sels minéraux dissous.
+Comment reconnaître un corps pur ? :: Son changement d’état se fait à température constante.
+## 03 | Dissolution et solubilité
+Solvant / soluté :: Le solvant dissout le soluté (ex. eau / sucre).
+Solution :: Mélange homogène obtenu par dissolution.
+Conservation de la masse :: m(solution) = m(solvant) + m(soluté)
+Solution saturée :: Le soluté ne se dissout plus, il reste un dépôt.
+Miscibilité :: Deux liquides sont miscibles s’ils forment un mélange homogène.
+Eau et huile sont-elles miscibles ? :: Non.
+## 04 | Séparer les constituants d’un mélange
+Décantation :: On laisse reposer : les particules lourdes tombent au fond.
+Filtration :: Le filtre retient les particules solides.
+Distillation :: On vaporise puis on liquéfie : sépare des espèces dissoutes ou des liquides.
+Rôle du réfrigérant :: Refroidir la vapeur pour la liquéfier.
+Comment récupérer le sel de l’eau de mer ? :: Par évaporation de l’eau.
+Le distillat est… :: le liquide récupéré après la distillation.
+## 05 | Décrire un mouvement : trajectoire et vitesse
+Vitesse moyenne :: v = d / t
+Distance parcourue :: d = v × t
+Durée :: t = d / v
+Conversion m/s → km/h :: Multiplier par 3,6.
+Chronophotographie :: Positions prises à intervalles de temps égaux.
+Écarts de plus en plus grands :: Mouvement accéléré.
+## 06 | Sources et formes d’énergie
+Formes d’énergie :: Cinétique, électrique, chimique, thermique, lumineuse, nucléaire…
+Chaîne énergétique :: Réservoir → convertisseur → énergie utile + pertes.
+Énergie stockée dans une pile :: Énergie chimique.
+Éolienne : conversion :: Énergie de mouvement du vent → énergie électrique.
+Panneau photovoltaïque :: Énergie lumineuse → énergie électrique.
+Pertes d’énergie :: Le plus souvent sous forme de chaleur.
+## 07 | Le circuit électrique : série et dérivation
+Circuit fermé :: Le courant circule : la lampe brille.
+Circuit en série :: Une seule boucle ; une lampe dévissée éteint les autres.
+Circuit en dérivation :: Plusieurs boucles ; chaque lampe fonctionne indépendamment.
+Rôle d’un interrupteur :: Ouvrir ou fermer le circuit.
+Court-circuit :: Les bornes du générateur sont reliées par un fil : danger d’échauffement.
+Symbole d’une lampe :: Un cercle barré d’une croix.
+## 08 | La lumière : sources et propagation
+Source primaire :: Produit sa propre lumière.
+Objet diffusant :: Renvoie la lumière reçue ; on le voit car cette lumière entre dans l’œil.
+Rayon lumineux :: Droite fléchée représentant le trajet de la lumière.
+Vitesse de la lumière :: 300 000 km/s.
+Ombre propre / portée :: Partie non éclairée de l’objet / zone sombre derrière l’objet.
+Durée du trajet Soleil-Terre de la lumière :: Environ 8 minutes.
+#> c4
+## 01 | Molécules et atomes
+Molécule :: Assemblage d’atomes liés entre eux.
+Formule de l’eau :: H₂O : 2 atomes d’hydrogène et 1 d’oxygène.
+Formule du dioxyde de carbone :: CO₂
+Formule du dioxygène :: O₂
+Expliquer les états de la matière avec les molécules :: Solide : serrées et ordonnées ; liquide : serrées et désordonnées ; gaz : espacées et désordonnées.
+Que se passe-t-il pour les molécules lors d’un changement d’état ? :: Elles restent les mêmes ; seule leur organisation change.
+## 02 | Les transformations chimiques
+Transformation chimique :: Des réactifs disparaissent, des produits apparaissent.
+Combustion du carbone :: C + O₂ → CO₂
+Combustion du méthane :: CH₄ + 2 O₂ → CO₂ + 2 H₂O
+Conservation au cours d’une transformation chimique :: Les atomes et la masse se conservent.
+Équilibrer une équation :: Même nombre d’atomes de chaque sorte de chaque côté.
+Réactifs d’une combustion :: Un combustible et un comburant (le dioxygène).
+## 03 | La masse volumique
+Formule :: ρ = m / V
+Unités :: g/cm³, g/L ou kg/m³.
+Masse volumique de l’eau :: 1 g/cm³ = 1 000 g/L
+Un objet flotte sur l’eau si… :: sa masse volumique est inférieure à celle de l’eau.
+Calculer la masse :: m = ρ × V
+1 cm³ = … mL :: 1 mL
+## 04 | Acides, bases et pH
+Solution acide :: pH < 7
+Solution neutre :: pH = 7 (eau pure)
+Solution basique :: pH > 7
+Ion responsable de l’acidité :: L’ion hydrogène H⁺.
+Ion responsable de la basicité :: L’ion hydroxyde HO⁻.
+Dilution d’un acide :: Son pH augmente et se rapproche de 7.
+## 05 | Vitesse et relativité du mouvement
+Relativité du mouvement :: Le mouvement dépend de l’objet de référence choisi.
+Passager assis dans un bus qui roule :: Immobile par rapport au bus, en mouvement par rapport au trottoir.
+Vitesse moyenne :: v = d / t
+Conversion km/h → m/s :: Diviser par 3,6.
+Mouvement ralenti :: La vitesse diminue.
+Distance parcourue à 90 km/h en 2 h :: 180 km
+## 06 | Forces et actions mécaniques
+Action de contact :: Les objets se touchent (pousser, tirer).
+Action à distance :: Sans contact (aimant, gravitation).
+Une force est caractérisée par… :: point d’application, direction, sens, valeur.
+Unité de force :: Le newton (N).
+Instrument de mesure d’une force :: Le dynamomètre.
+Représentation d’une force :: Un segment fléché.
+## 07 | Intensité et tension : les lois des circuits
+Unité de l’intensité :: L’ampère (A).
+Unité de la tension :: Le volt (V).
+Branchement de l’ampèremètre :: En série.
+Branchement du voltmètre :: En dérivation.
+Loi d’unicité de l’intensité (série) :: L’intensité est la même partout.
+Loi d’additivité des tensions (série) :: UG = U₁ + U₂
+## 08 | Le son : émission, propagation, vitesse
+Vitesse du son dans l’air :: Environ 340 m/s.
+Le son dans le vide :: Il ne se propage pas.
+Distance d’un orage :: d = 340 × t (t : durée entre éclair et tonnerre)
+Fréquence :: Nombre de vibrations par seconde, en hertz (Hz).
+Son grave / aigu :: Basse / haute fréquence.
+Domaine audible :: 20 Hz à 20 000 Hz.
+#> c3
+## 01 | Structure de l’atome et ions
+Constituants de l’atome :: Noyau (protons + neutrons) et électrons.
+Charges :: Proton +, électron −, neutron neutre.
+Pourquoi l’atome est-il neutre ? :: Il a autant d’électrons que de protons.
+Ion positif :: Atome (ou molécule) qui a perdu un ou plusieurs électrons.
+Ion négatif :: Atome (ou molécule) qui a gagné un ou plusieurs électrons.
+Taille du noyau par rapport à l’atome :: Environ 100 000 fois plus petit.
+## 02 | Identifier des ions, acides et métaux
+Test de l’ion cuivre Cu²⁺ :: Précipité bleu avec la soude.
+Test de l’ion fer II Fe²⁺ :: Précipité vert avec la soude.
+Test de l’ion fer III Fe³⁺ :: Précipité rouille avec la soude.
+Test de l’ion chlorure Cl⁻ :: Précipité blanc avec le nitrate d’argent.
+Acide + fer :: Dégagement de dihydrogène.
+Test du dihydrogène :: Petite détonation (« pop ») près d’une flamme.
+## 03 | L’Univers et ses éléments chimiques
+Année-lumière :: Distance parcourue par la lumière en un an (environ 9 500 milliards de km).
+Âge de l’Univers :: Environ 13,8 milliards d’années.
+Où se sont formés les éléments chimiques ? :: Dans les étoiles (et au Big Bang pour les plus légers).
+Élément le plus abondant de l’Univers :: L’hydrogène.
+Tableau périodique :: Range les éléments par numéro atomique croissant.
+Étoile la plus proche du Soleil :: Proxima du Centaure, à 4,2 années-lumière.
+## 04 | Poids, masse et gravitation
+Relation poids-masse :: P = m × g
+g sur Terre :: 9,8 N/kg
+g sur la Lune :: 1,6 N/kg
+Masse / poids : la différence :: La masse (kg) ne change pas ; le poids (N) dépend du lieu.
+Interaction gravitationnelle :: Attraction à distance entre deux objets qui ont une masse.
+Effet de la distance :: L’attraction diminue quand la distance augmente.
+## 05 | Énergie cinétique et énergie de position
+Énergie cinétique :: Ec = ½ × m × v²
+Unités de Ec :: J, avec m en kg et v en m/s.
+Vitesse doublée :: Ec multipliée par 4.
+Énergie de position :: Augmente avec l’altitude.
+Chute d’un objet :: L’énergie de position se convertit en énergie cinétique.
+Sécurité routière :: À vitesse plus grande, la distance de freinage augmente beaucoup.
+## 06 | Résistance et loi d’Ohm
+Loi d’Ohm :: U = R × I
+Unité de la résistance :: L’ohm (Ω).
+Calculer R :: R = U / I
+Caractéristique d’une résistance :: Une droite passant par l’origine.
+Effet d’une résistance en série avec une lampe :: Elle diminue l’intensité : la lampe brille moins.
+Mesurer une résistance :: Avec un ohmmètre, hors du circuit.
+## 07 | Puissance et énergie électriques
+Puissance électrique :: P = U × I
+Unité de la puissance :: Le watt (W).
+Énergie électrique :: E = P × t
+Énergie en kWh :: P en kW et t en heures.
+Énergie d’un four de 2 kW pendant 3 h :: 6 kWh
+Rôle d’un disjoncteur :: Couper le courant en cas de surintensité.
+## 08 | Signaux lumineux et sonores pour communiquer
+Signal :: Transporte une information d’un émetteur vers un récepteur.
+Vitesse de la lumière :: 300 000 km/s.
+Vitesse du son dans l’air :: 340 m/s.
+Distance parcourue par un signal :: d = v × t
+Fréquence :: Nombre de vibrations par seconde (Hz).
+Danger pour l’audition :: Au-delà de 85 dB.
+#> dnb
+## 01 | Méthode : rédiger une réponse au brevet
+Les étapes d’un calcul :: Formule littérale, conversions, application numérique, résultat avec unité.
+Comment justifier ? :: Citer une donnée du sujet ou une connaissance du cours.
+Durée de l’épreuve de physique-chimie :: Environ 30 minutes (épreuve de sciences d’1 h).
+Que faire si on bloque ? :: Passer à la question suivante et revenir ensuite.
+Vérifier un résultat :: Ordre de grandeur et unité.
+## 02 | Sujets types : matière et transformations
+Test de l’eau :: Sulfate de cuivre anhydre : devient bleu.
+Test du CO₂ :: L’eau de chaux se trouble.
+Masse volumique :: ρ = m / V
+pH acide :: pH < 7
+Conservation de la masse :: Lors d’une transformation chimique, la masse totale se conserve.
+## 03 | Sujets types : mouvement et forces
+Vitesse :: v = d / t
+Poids :: P = m × g
+Unité d’une force :: Le newton (N).
+Mouvement accéléré :: La vitesse augmente.
+Action à distance :: La gravitation, l’aimantation.
+## 04 | Sujets types : énergie et électricité
+Énergie cinétique :: Ec = ½ m v²
+Loi d’Ohm :: U = R × I
+Puissance :: P = U × I
+Énergie :: E = P × t
+Branchement d’un voltmètre :: En dérivation.
+## 05 | Sujets types : signaux lumineux et sonores
+Vitesse du son :: 340 m/s dans l’air.
+Vitesse de la lumière :: 300 000 km/s.
+Distance d’un orage :: d = 340 × t
+Le son dans le vide :: Il ne se propage pas.
+Domaine audible :: 20 Hz à 20 000 Hz.
+## 06 | Épreuve blanche chronométrée (30 min)
+Première chose à faire au début de l’épreuve :: Lire tout le sujet.
+Dans quel ordre traiter les questions ? :: Commencer par ce qu’on sait faire.
+Une réponse numérique sans unité :: Est incomplète.
+Avant de calculer :: Convertir les données dans les bonnes unités.
+Terminer une réponse :: Par une phrase qui répond à la question.

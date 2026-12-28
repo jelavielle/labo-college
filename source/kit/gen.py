@@ -53,6 +53,6 @@ rep={'__TITLE__':C['title'],'__DESC__':C['desc'],'__KICK__':C['kick'],'__FOOT__'
  '__TABS__':''.join(f'<button role="tab" data-g="{g["id"]}">{g["label"]}</button>' for g in C['groups']),
  '__DATA__':json.dumps(data,ensure_ascii=False),'__TH__':json.dumps(TH,ensure_ascii=False),'__LN__':json.dumps({l['id']:l['name'] for l in C['levels']},ensure_ascii=False),
  '__GR__':json.dumps({g['id']:g['levels'] for g in C['groups']},ensure_ascii=False),'__SUBL__':json.dumps({l['id']:l.get('sub',l['name']) for l in C['levels']},ensure_ascii=False),
- '__FAM__':json.dumps(C.get('fam',{}),ensure_ascii=False),'__DEF__':C['default'],'__EXTRA__':json.dumps(C.get('extra',{}),ensure_ascii=False),'__HERO__':HERO,'__TY__':TY}
+ '__FAM__':json.dumps(C.get('fam',{}),ensure_ascii=False),'__DEF__':C['default'],'__EXTRA__':json.dumps(C.get('extra',{}),ensure_ascii=False),'__HERO__':HERO,'__TY__':TY,'__FLC__':open(os.path.join(ROOT,'flash_counts.json')).read() if os.path.exists(os.path.join(ROOT,'flash_counts.json')) else '{}','__VIDS__':open(os.path.join(ROOT,'videos_counts.json')).read() if os.path.exists(os.path.join(ROOT,'videos_counts.json')) else '{}'}
 for a,b in rep.items():home=home.replace(a,b)
 open(OUT+'/index.html','w').write(home);print('home ok')
