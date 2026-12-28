@@ -20,7 +20,7 @@ outils = [('Python 3', 'https://github.com/python/cpython', 'génère toutes les
           ('Playwright', 'https://github.com/microsoft/playwright', 'tests automatiques des pages avant publication')]
 skills = [('manimce-best-practices', 'https://github.com/adithya-s-k/manim_skill', 'bonnes pratiques Manim Community, pour écrire les vidéos'),
           ('Scientific Agent Skills', 'https://github.com/K-Dense-AI/scientific-agent-skills', 'bibliothèque de skills scientifiques (Python, tracés, unités et incertitudes)'),
-          ('Skills perso de M. Lavielle', None, 'style maison des documents (TP, DS, différenciation, animations Python, exploitation de données)')]
+          ('Skills de M. Lavielle : tppc, dspc, differenciationpc, collempsi, animpc, datapc', ('skills/' if LY else 'https://jerlav.forge.apps.education.fr/labo-lycee-langevin/skills/'), 'fiches de TP, DS corrigés, différenciation, colles de MPSI, animations Python, exploitation de données ; partagés sous licence CC BY-SA 4.0')]
 row = lambda cells: '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
 html = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,7 +52,8 @@ code{{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}}.box{
 <h2>Intelligence artificielle et « skills »</h2>
 <p>Un <i>skill</i> est un ensemble d’instructions et d’exemples qu’on donne à l’IA pour qu’elle travaille selon des règles précises. Ceux qui ont servi pour ce projet :</p>
 <table><tr><th>Skill</th><th>Usage</th><th>Où le trouver</th></tr>
-{''.join(row([n, r, A(u) if u else 'sur demande à M. Lavielle']) for n, u, r in skills)}</table>
+{''.join(row([n, r, A(u)]) for n, u, r in skills)}</table>
+<p>Les skills de M. Lavielle sont aussi téléchargeables directement, un fichier <code>.zip</code> par skill, à importer dans Claude : {A(('' if LY else 'https://jerlav.forge.apps.education.fr/labo-lycee-langevin/') + 'skills/', 'page des skills')} (mode d’emploi dans {A('https://github.com/jelavielle/labo-lycee-langevin/blob/main/skills/README.md', 'le README des skills')}).</p>
 <p>Assistant utilisé : Claude (Anthropic), {A('https://claude.ai', 'claude.ai')}.</p>
 <h2>Reprendre ou améliorer le site</h2>
 <ul>
