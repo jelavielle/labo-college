@@ -44,7 +44,8 @@ for lv in C['levels']:
     for c in lv['chapters']:
         key=c.get('file') or f"ch{c['n']:02d}";src=c.get('from',lv['id'])
         page=f"{src}/{key}.html" if (src,key) in pages else (c.get('href'))
-        L.append({'n':c['n'],'th':c['th'],'t':c['t'],'fam':c.get('fam'),'page':page,'acts':acts(src,key),'labs':[],'docs':[],'ece':[],'note':c.get('note','')})
+        _dp=ROOT+f"/docs_{lv['id']}.json";_DJ=json.load(open(_dp)) if os.path.exists(_dp) else {}
+        L.append({'n':c['n'],'th':c['th'],'t':c['t'],'fam':c.get('fam'),'page':page,'acts':acts(src,key),'labs':[],'docs':_DJ.get(str(c['n']),[]),'ece':[],'note':c.get('note','')})
     data[lv['id']]=L
 TH=C['themes'];HERO=R('hero.js')
 home=open(os.path.join(os.path.dirname(__file__),'home.tpl.html')).read()
