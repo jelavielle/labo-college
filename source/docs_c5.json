@@ -3,48 +3,80 @@
   [
    "Fiche méthode 1.1 : Comment lire une courbe de changement d’état ?",
    "docs/c5/fiches-methode/Fiche-methode-01-1-lire-une-courbe-de-changement-detat.pdf"
+  ],
+  [
+   "Fiche méthode 1.2 : Comment savoir ce qui change lors d’un changement d’état ?",
+   "docs/c5/fiches-methode/Fiche-methode-01-2-savoir-ce-qui-change-lors-dun-changement-detat.pdf"
   ]
  ],
  "2": [
   [
    "Fiche méthode 2.1 : Comment savoir si un liquide est un corps pur ou un mélange ?",
    "docs/c5/fiches-methode/Fiche-methode-02-1-savoir-si-un-liquide-est-un-corps-pur-ou-un-mela.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment lire l’étiquette d’une eau minérale ?",
+   "docs/c5/fiches-methode/Fiche-methode-02-2-lire-letiquette-dune-eau-minerale.pdf"
   ]
  ],
  "3": [
   [
    "Fiche méthode 3.1 : Comment savoir si une solution est saturée ?",
    "docs/c5/fiches-methode/Fiche-methode-03-1-savoir-si-une-solution-est-saturee.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment préparer une solution de concentration donnée ?",
+   "docs/c5/fiches-methode/Fiche-methode-03-2-preparer-une-solution-de-concentration-donnee.pdf"
   ]
  ],
  "4": [
   [
    "Fiche méthode 4.1 : Comment choisir une technique de séparation ?",
    "docs/c5/fiches-methode/Fiche-methode-04-1-choisir-une-technique-de-separation.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment exploiter une chromatographie ?",
+   "docs/c5/fiches-methode/Fiche-methode-04-2-exploiter-une-chromatographie.pdf"
   ]
  ],
  "5": [
   [
    "Fiche méthode 5.1 : Comment calculer une vitesse moyenne ?",
    "docs/c5/fiches-methode/Fiche-methode-05-1-calculer-une-vitesse-moyenne.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment exploiter une chronophotographie ?",
+   "docs/c5/fiches-methode/Fiche-methode-05-2-exploiter-une-chronophotographie.pdf"
   ]
  ],
  "6": [
   [
    "Fiche méthode 6.1 : Comment classer une source d’énergie ?",
    "docs/c5/fiches-methode/Fiche-methode-06-1-classer-une-source-denergie.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment calculer l’énergie consommée par un appareil ?",
+   "docs/c5/fiches-methode/Fiche-methode-06-2-calculer-lenergie-consommee-par-un-appareil.pdf"
   ]
  ],
  "7": [
   [
    "Fiche méthode 7.1 : Comment reconnaître un circuit en série ou en dérivation ?",
    "docs/c5/fiches-methode/Fiche-methode-07-1-reconnaitre-un-circuit-en-serie-ou-en-derivation.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment schématiser un circuit électrique ?",
+   "docs/c5/fiches-methode/Fiche-methode-07-2-schematiser-un-circuit-electrique.pdf"
   ]
  ],
  "8": [
   [
    "Fiche méthode 8.1 : Comment utiliser la vitesse de la lumière ?",
    "docs/c5/fiches-methode/Fiche-methode-08-1-utiliser-la-vitesse-de-la-lumiere.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment expliquer une ombre ?",
+   "docs/c5/fiches-methode/Fiche-methode-08-2-expliquer-une-ombre.pdf"
   ]
  ]
 }

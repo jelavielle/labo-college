@@ -3,48 +3,80 @@
   [
    "Fiche méthode 1.1 : Comment déterminer la composition d’un atome ou d’un ion ?",
    "docs/c3/fiches-methode/Fiche-methode-01-1-determiner-la-composition-dun-atome-ou-dun-ion.pdf"
+  ],
+  [
+   "Fiche méthode 1.2 : Comment écrire la formule d’un solide ionique ?",
+   "docs/c3/fiches-methode/Fiche-methode-01-2-ecrire-la-formule-dun-solide-ionique.pdf"
   ]
  ],
  "2": [
   [
    "Fiche méthode 2.1 : Comment identifier un ion par un test ?",
    "docs/c3/fiches-methode/Fiche-methode-02-1-identifier-un-ion-par-un-test.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment décrire l’action d’un acide sur un métal ?",
+   "docs/c3/fiches-methode/Fiche-methode-02-2-decrire-laction-dun-acide-sur-un-metal.pdf"
   ]
  ],
  "3": [
   [
    "Fiche méthode 3.1 : Comment exprimer de grandes distances dans l’Univers ?",
    "docs/c3/fiches-methode/Fiche-methode-03-1-exprimer-de-grandes-distances-dans-lUnivers.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment comparer des distances avec les puissances de 10 ?",
+   "docs/c3/fiches-methode/Fiche-methode-03-2-comparer-des-distances-avec-les-puissances-de-10.pdf"
   ]
  ],
  "4": [
   [
    "Fiche méthode 4.1 : Comment calculer un poids ?",
    "docs/c3/fiches-methode/Fiche-methode-04-1-calculer-un-poids.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment calculer une force d’attraction gravitationnelle ?",
+   "docs/c3/fiches-methode/Fiche-methode-04-2-calculer-une-force-dattraction-gravitationnelle.pdf"
   ]
  ],
  "5": [
   [
    "Fiche méthode 5.1 : Comment calculer une énergie cinétique ?",
    "docs/c3/fiches-methode/Fiche-methode-05-1-calculer-une-energie-cinetique.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment étudier une conversion d’énergie lors d’une chute ?",
+   "docs/c3/fiches-methode/Fiche-methode-05-2-etudier-une-conversion-denergie-lors-dune-chute.pdf"
   ]
  ],
  "6": [
   [
    "Fiche méthode 6.1 : Comment utiliser la loi d’Ohm ?",
    "docs/c3/fiches-methode/Fiche-methode-06-1-utiliser-la-loi-dOhm.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment exploiter la caractéristique d’une résistance ?",
+   "docs/c3/fiches-methode/Fiche-methode-06-2-exploiter-la-caracteristique-dune-resistance.pdf"
   ]
  ],
  "7": [
   [
    "Fiche méthode 7.1 : Comment calculer une puissance et une énergie électriques ?",
    "docs/c3/fiches-methode/Fiche-methode-07-1-calculer-une-puissance-et-une-energie-electrique.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment calculer le coût de l’électricité ?",
+   "docs/c3/fiches-methode/Fiche-methode-07-2-calculer-le-cout-de-lelectricite.pdf"
   ]
  ],
  "8": [
   [
    "Fiche méthode 8.1 : Comment calculer une distance avec un signal ?",
    "docs/c3/fiches-methode/Fiche-methode-08-1-calculer-une-distance-avec-un-signal.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment calculer la période et la fréquence d’un signal ?",
+   "docs/c3/fiches-methode/Fiche-methode-08-2-calculer-la-periode-et-la-frequence-dun-signal.pdf"
   ]
  ]
 }
