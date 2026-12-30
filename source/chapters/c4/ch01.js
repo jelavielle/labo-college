@@ -20,14 +20,14 @@ const EXO={vars:()=>({k:PICK(KS),e:PICK(['C','H','O'])}),stages:[
  QC('Écrire la formule',`<p>Une molécule contient 1 atome de carbone et 4 atomes d’hydrogène.</p>`,'Sa formule est :',['CH₄','C₄H','4CH','CH4₁'],0,{},()=>mol(300,190,M2.CH4,2.4)),
  QE(['Nommer les atomes H, C, O, N.','Lire et écrire une formule chimique.','Distinguer corps pur et mélange à l’échelle des molécules.'],'Dans <b>Manipuler</b>, construis des molécules.',()=>molec(1))]};
 const EL=['C','H','O','N'];
-const DEF={title:'Construire une molécule',kick:'Paillasse virtuelle · boîte de modèles moléculaires',
+const DEF={title:'Construire une molécule',kick:'Paillasse virtuelle : boîte de modèles moléculaires',
 mission(){return{k:PICK(['H2O','CO2','CH4','NH3','O2','C2H6O'])}},init(){return{n:{C:0,H:0,O:0,N:0},ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> prends dans la boîte les atomes nécessaires pour construire une molécule de <b>${MOLS[M.k][0]}</b>, de formule <b>${MOLS[M.k][1]}</b>.</p>`,objs(){return[]},
 draw(S,M){let s=R_(40,240,520,130,'color-mix(in srgb,var(--acc) 6%,var(--card))','var(--ink)',12)+T(300,262,'sur la paillasse',{s:12,c:'var(--mut)'});let i=0;EL.forEach(e=>{for(let k=0;k<S.n[e];k++){s+=atom(80+(i%12)*40,300+Math.floor(i/12)*40,e,1.3);i++}});
  if(S.ans.ok)s+=mol(300,130,M2[M.k],2.6)+T(300,210,MOLS[M.k][1],{s:22,b:1});else s+=T(300,130,EL.filter(e=>S.n[e]).map(e=>e+(S.n[e]>1?S.n[e]:'')).join(' ')||'…',{s:30,b:1,c:'var(--mut)'});return s},
 tick(){return false},controls(){return[{label:'Ajouter un atome',items:EL.map(e=>({t:'+ '+e,a:'+'+e}))},{label:'Retirer',items:EL.map(e=>({t:'− '+e,a:'-'+e})).concat([{t:'Tout vider',a:'raz'}])},{label:'Vérifier',items:[{t:'Assembler la molécule',a:'go'}]}]},
 act(a,S,M,E){if(a==='raz'){S.n={C:0,H:0,O:0,N:0};S.ans={};return true}if(a[0]==='+'){S.n[a[1]]++;return true}if(a[0]==='-'){S.n[a[1]]=Math.max(0,S.n[a[1]]-1);return true}
- if(a==='go'){const w=MOLS[M.k][2];const bad=EL.find(e=>(w[e]||0)!==S.n[e]);if(bad)return E.err('Compte les atomes de '+bad+' : la formule en demande '+(w[bad]||0)+', tu en as '+S.n[bad]+'.','n');S.ans.ok=true;return E.ok('Bravo : voici la molécule '+MOLS[M.k][1]+' !')}},
+ if(a==='go'){const w=MOLS[M.k][2];const bad=EL.find(e=>(w[e]||0)!==S.n[e]);if(bad)return E.err('Compte les atomes de '+bad+' : la formule en demande '+(w[bad]||0)+', tu en as '+S.n[bad]+'.','n');S.ans.ok=true;return E.ok('Exact : voici la molécule '+MOLS[M.k][1]+' !')}},
 hint(S,M){return 'Lis la formule : chaque chiffre en indice compte les atomes du symbole juste avant.'},
 bilan(S){return{items:[[!!S.ans.ok,'Molécule construite']],html:''}},demo:[['f',(S,M,B)=>{const w=MOLS[M.k][2];for(const e in w)for(let i=0;i<w[e];i++)B.act('+'+e);B.act('go')}]]};
 CHAPTER({num:1,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Molécules et atomes',slides:SLIDES,exo:EXO,manip:DEF});

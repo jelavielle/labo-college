@@ -17,7 +17,7 @@ const EXO={vars:()=>({f:PICK([10,50,440,8000,25000,40000]),t:PICK([2,3,5,10]),te
  QN('Distance parcourue',v=>`<p>Un son se propage dans l’air pendant ${v.t} s.</p>`,'Distance parcourue ?','m',v=>340*v.t,.001,['d = v × t avec v = 340 m/s.'],vit),
  QN('Écho',v=>`<p>Face à une falaise, on entend l’écho ${fr(v.te,1)} s après avoir crié.</p>`,'Distance de la falaise ?','m',v=>340*v.te/2,.001,['Le son fait l’aller-retour.','d = 340 × t ÷ 2.'],echo),
  QE(['Relier fréquence et hauteur d’un son.','Connaître le domaine audible.','Utiliser la vitesse du son et l’écho.'],'Dans <b>Manipuler</b>, mesure la distance d’une falaise.',()=>echo(1))]};
-const DEF={title:'À quelle distance est la falaise ?',kick:'Paillasse virtuelle · chronomètre',
+const DEF={title:'À quelle distance est la falaise ?',kick:'Paillasse virtuelle : chronomètre',
 mission(){return{d:PICK([85,102,136,170,204,255])}},init(){return{t:-1,stop:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> crie face à la falaise, arrête le chronomètre quand l’écho revient, puis calcule la distance (v = 340 m/s).</p>`,objs(){return[]},
 draw(S,M){const T0=2*M.d/340;let s=P_('M520 60 L600 60 L600 360 L500 360 Q480 260 520 60 Z','#a89a86')+L_(0,360,600,360,'var(--ink)',3)+C_(90,300,14,'#f2c49a')+R_(82,314,16,40,'#2457b0');

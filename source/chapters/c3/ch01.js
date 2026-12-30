@@ -21,14 +21,14 @@ const EXO={vars:()=>({e:PICK(['C','N','O','Na','Al','Cl']),i:PICK([0,1,2,3,4,5,6
  QN('Électrons d’un ion',v=>`<p>L’ion ${IO[v.i][0]}${sup(IO[v.i][1])} provient de l’atome de ${EL[IO[v.i][0]][0]} (Z = ${EL[IO[v.i][0]][1]}).</p>`,'Combien d’électrons possède cet ion ?','',v=>EL[IO[v.i][0]][1]-IO[v.i][1],.001,['Un ion positif a perdu des électrons, un ion négatif en a gagné.','Nombre d’électrons = Z − charge.'],(p,c,v)=>atomeM(300,200,EL[IO[v.i][0]][1],0,.6)),
  QC('Gagné ou perdu ?',`<p>L’ion chlorure s’écrit Cl⁻.</p>`,'L’atome de chlore a :',['gagné 1 électron','perdu 1 électron','gagné 1 charge +'],0,{1:'Une charge − en plus signifie un électron en plus.'},()=>ions(.5)),
  QE(['Décrire le modèle de l’atome.','Utiliser le numéro atomique Z.','Relier la charge d’un ion aux électrons gagnés ou perdus.'],'Dans <b>Manipuler</b>, fabrique des ions.',()=>ions(1))]};
-const DEF={title:'Fabriquer un ion',kick:'Paillasse virtuelle · modèle de l’atome',
+const DEF={title:'Fabriquer un ion',kick:'Paillasse virtuelle : modèle de l’atome',
 mission(){const i=PICK([0,1,2,3,4,5,6,7]);return{e:IO[i][0],c:IO[i][1]}},init(M){return{ne:EL[M.e][1],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> voici un atome de <b>${EL[M.e][0]}</b> (Z = ${EL[M.e][1]}). Ajoute ou retire des électrons pour obtenir l’ion <b>${M.e}${sup(M.c)}</b>.</p>`,objs(){return[]},
 draw(S,M){const Z=EL[M.e][1],ch=Z-S.ne;let s=atomeM(260,200,Z,ch,Z>18?.55:Z>10?.7:.9);s+=lcd(430,120,150,'charges + : '+Z,'#ff9a8a')+lcd(430,170,150,'électrons : '+S.ne,'#8ad0ff')+lcd(430,220,150,'charge : '+(ch>0?'+':'')+ch,'#ffd23a');
  s+=T(505,300,ch===0?'atome neutre':M.e+sup(ch),{s:22,b:1});return s},
 tick(){return true},controls(){return[{label:'Électrons',items:[{t:'+ 1 électron',a:'+'},{t:'− 1 électron',a:'-'}]},{label:'Vérifier',items:[{t:'C’est l’ion demandé',a:'go'}]}]},
 act(a,S,M,E){if(a==='+'){S.ne=Math.min(EL[M.e][1]+3,S.ne+1);return true}if(a==='-'){S.ne=Math.max(EL[M.e][1]-4,S.ne-1);return true}
- const ch=EL[M.e][1]-S.ne;S.ans.ok=ch===M.c;return S.ans.ok?E.ok('Bravo : '+M.e+sup(M.c)+' possède '+S.ne+' électrons.'):E.err(M.c>0?'Un ion positif a perdu des électrons.':'Un ion négatif a gagné des électrons.','c')},
+ const ch=EL[M.e][1]-S.ne;S.ans.ok=ch===M.c;return S.ans.ok?E.ok('Exact : '+M.e+sup(M.c)+' possède '+S.ne+' électrons.'):E.err(M.c>0?'Un ion positif a perdu des électrons.':'Un ion négatif a gagné des électrons.','c')},
 hint(S,M){return 'Charge de l’ion = nombre de charges + du noyau − nombre d’électrons.'},
 bilan(S){return{items:[[!!S.ans.ok,'Ion obtenu']],html:''}},demo:[['f',(S,M,B)=>{S.ne=EL[M.e][1]-M.c;B.act('go')}]]};
 CHAPTER({num:1,level:'c3',theme:'matiere',themeName:'3e · '+TN.matiere,title:'Structure de l’atome et ions',slides:SLIDES,exo:EXO,manip:DEF});

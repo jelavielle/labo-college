@@ -15,7 +15,7 @@ const EXO={vars:()=>({m:PICK([2,5,10,45,60,70]),a:PICK([1,2,3])}),stages:[
  QN('Poids ailleurs',v=>`<p>Un astronaute de ${v.m} kg (avec combinaison) se pose sur ${['','la Lune','Mars','Jupiter'][v.a]} (g = ${fr(AST[v.a][1],1)} N/kg).</p>`,'Son poids là-bas ?','N',v=>v.m*AST[v.a][1],.01,['P = m × g avec le g de l’astre.'],compare),
  QC('Masse sur la Lune',`<p>Un sac a une masse de 10 kg sur Terre. On l’emporte sur la Lune.</p>`,'Sa masse sur la Lune vaut :',['10 kg','1,6 kg','60 kg'],0,{1:'La masse ne change pas d’un lieu à l’autre ; c’est le poids qui change.'},compare),
  QE(['Décrire l’interaction gravitationnelle.','Calculer un poids P = m × g.','Distinguer masse et poids.'],'Dans <b>Manipuler</b>, détermine g sur un astre mystère.',()=>poids(1))]};
-const DEF={title:'Mesurer g sur un astre mystère',kick:'Paillasse virtuelle · dynamomètre',
+const DEF={title:'Mesurer g sur un astre mystère',kick:'Paillasse virtuelle : dynamomètre',
 mission(){return{a:PICK([0,1,2,3])}},init(){return{m:null,ans:{},n:0}},
 missionHTML:M=>`<p><b>Mission :</b> tu es sur un astre inconnu. Accroche des masses au dynamomètre, lis le poids, calcule g = P ÷ m et identifie l’astre.</p>`,objs(){return[]},
 draw(S,M){const g=AST[M.a][1];let s=R_(270,40,60,20,'#888')+R_(285,60,30,140,'#e9e6df','var(--ink)',6);const P=S.m?S.m*g:0;const ext=Math.min(120,P*3.5);for(let i=0;i<=10;i++)s+=L_(287,70+i*12,297,70+i*12,'var(--ink)',1);

@@ -15,7 +15,7 @@ const EXO={vars:()=>({m:PICK([2,5,60,80,1000,1200]),v:PICK([2,4,10,15,20,25])}),
  QC('Vitesse doublée',`<p>Une voiture passe de 50 km/h à 100 km/h.</p>`,'Son énergie cinétique est multipliée par :',['4','2','8'],0,{1:'Ec dépend du carré de la vitesse : 2² = 4.'},freinage),
  QC('Conversion',`<p>Une pomme tombe d’un arbre.</p>`,'Pendant la chute :',['l’énergie de position diminue, l’énergie cinétique augmente','les deux énergies augmentent','l’énergie cinétique diminue'],0,{},chute),
  QE(['Calculer Ec = ½ m v².','Décrire la conversion énergie de position → énergie cinétique.','Relier vitesse et distance de freinage.'],'Dans <b>Manipuler</b>, lâche une bille de différentes hauteurs.',()=>chute(1))]};
-const DEF={title:'Énergie d’une bille qui tombe',kick:'Paillasse virtuelle · chute libre',
+const DEF={title:'Énergie d’une bille qui tombe',kick:'Paillasse virtuelle : chute libre',
 mission(){return{h:PICK([1,2,3,5]),m:PICK([.1,.2,.5])}},init(){return{t:-1,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> la bille de ${M.m*1000} g est lâchée de <b>${M.h} m</b>. Lâche-la : la vitesse est mesurée juste avant le sol. Calcule son énergie cinétique à l’arrivée.</p>`,objs(){return[]},
 draw(S,M){const g=9.8,T0=Math.sqrt(2*M.h/g),t=S.t<0?0:Math.min(S.t,T0),y=60+(.5*g*t*t)/M.h*260,v=g*t;let s=L_(80,330,520,330,'var(--ink)',3)+L_(120,60,120,320,'var(--mut)',1,'4 4')+T(110,190,M.h+' m',{s:13,b:1,a:'end'})+C_(200,y,12,'var(--matiere)');

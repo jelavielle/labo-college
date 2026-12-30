@@ -52,7 +52,7 @@ const EXO2={vars:()=>({k:PICK([1.5,2,2.5,3,4]),nb:PICK([0,1]),pc:PICK([10,20,25,
  QE(['Reconnaître la proportionnalité sur un tableau et un graphique.','Calculer un pourcentage.','Utiliser une échelle.'],'',()=>reco(1))]};
 /* ---------- atelier : faire soi-même le produit en croix ---------- */
 const PB=[['recette','œufs','farine (g)',[2,125],[6,null]],['carburant','distance (km)','essence (L)',[100,6],[250,null]],['marché','masse (kg)','prix (€)',[3,7.5],[5,null]],['eau salée','volume (mL)','masse de sel (g)',[250,9],[100,null]],['vélo','durée (min)','distance (km)',[20,6],[45,null]],['carte','carte (cm)','réel (km)',[2,5],[7,null]]];
-const DEF={title:'L’atelier du produit en croix',kick:'Paillasse virtuelle · tableau à compléter',
+const DEF={title:'L’atelier du produit en croix',kick:'Paillasse virtuelle : tableau à compléter',
 mission(){const p=PICK([0,1,2,3,4,5]),q=PICK([[0,1],[0,2],[1,1],[1,2]]);const[,,,c1,c2]=PB[p];const k=c1[1]/c1[0];const g=[[c1[0],c2[0]],[c1[1],Math.round(k*c2[0]*1000)/1000]];return{p,q,g}},init(){return{mul:[],div:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission (${PB[M.p][0]}) :</b> trouve la valeur « ? ». Clique d’abord les <b>deux nombres à multiplier</b>, puis le <b>nombre par lequel diviser</b>.</p>`,objs(){return[]},
 draw(S,M){const[i0,j0]=M.q,val=(i,j)=>i===i0&&j===j0?'?':fr(M.g[i][j-1],2).replace(/,00$/,'');const hl=[...S.mul.map(k=>k.split('').map(Number)),...(S.div?[S.div.split('').map(Number)]:[])];
@@ -64,7 +64,7 @@ tick(){return false},controls(S,M){const[i0,j0]=M.q,val=(i,j)=>fr(M.g[i][j-1],2)
  return[{label:S.mul.length<2?'Multiplier (choisis 2 nombres)':'Diviser par (choisis 1 nombre)',items:cells.map(([i,j])=>({t:val(i,j),a:'c'+i+j}))},{label:'Recommencer',items:[{t:'Effacer mes choix',a:'raz'}]}]},
 act(a,S,M,E){if(a==='raz'){S.mul=[];S.div=null;return true}const k=a.slice(1),[i0,j0]=M.q,opp=''+(1-i0)+(j0===1?2:1);
  if(S.mul.length<2){if(S.mul.includes(k))return E.say('Choisis un autre nombre.');if(k===opp)return E.err('Ce nombre est en face du « ? » : c’est par lui qu’on divisera. On multiplie les deux nombres en diagonale du « ? ».','m');S.mul.push(k);return S.mul.length===2?E.say('Bien : maintenant, divise par le nombre restant.'):true}
- if(k!==opp)return E.err('On divise par le nombre qui est en face du « ? ».','d');S.div=k;S.ans.ok=true;const r=M.g[i0][j0-1];return E.ok('Bravo : ? = '+S.mul.map(x=>fr(M.g[+x[0]][+x[1]-1],2).replace(/,00$/,'')).join(' × ')+' ÷ '+fr(M.g[+k[0]][+k[1]-1],2).replace(/,00$/,'')+' = '+fr(r,2).replace(/,00$/,'')+'.')},
+ if(k!==opp)return E.err('On divise par le nombre qui est en face du « ? ».','d');S.div=k;S.ans.ok=true;const r=M.g[i0][j0-1];return E.ok('Exact : ? = '+S.mul.map(x=>fr(M.g[+x[0]][+x[1]-1],2).replace(/,00$/,'')).join(' × ')+' ÷ '+fr(M.g[+k[0]][+k[1]-1],2).replace(/,00$/,'')+' = '+fr(r,2).replace(/,00$/,'')+'.')},
 hint(S,M){return 'Les deux nombres à multiplier sont sur la diagonale qui ne contient pas le « ? ».'},
 bilan(S){return{items:[[!!S.ans.ok,'Produit en croix réussi']],html:''}},
 demo:[['f',(S,M,B)=>{const[i0,j0]=M.q,jj=j0===1?2:1;B.act('c'+i0+jj);B.act('c'+(1-i0)+j0);B.act('c'+(1-i0)+jj)}]]};

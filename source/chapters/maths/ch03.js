@@ -33,7 +33,7 @@ const ALGSL=[SL('Une égalité, c’est une balance',10,`<p>Une formule comme <b
  SL('Multiplier les deux membres',13,`<p>Pour isoler une grandeur qui est au <b>dénominateur</b> (ou pour faire disparaître une division), on <b>multiplie</b> les deux membres par ce dénominateur, puis on simplifie.</p><p>v = d ÷ t → v × t = d ÷ t × t → <b>d = v × t</b>.</p>`,multiplier),
  SL('En deux étapes',14,`<p>Parfois il faut deux opérations. Pour isoler V dans ρ = m ÷ V :</p><ol><li>on multiplie par V : ρ × V = m ;</li><li>on divise par ρ : <b>V = m ÷ ρ</b>.</li></ol><p>On peut ensuite <b>échanger les deux membres</b> pour écrire la grandeur cherchée à gauche.</p>`,deuxetapes),
  SL('Vérifier sa formule',9,`<p>Un bon réflexe : tester la formule obtenue avec des nombres simples dont on connaît le résultat.</p>`,verif)];
-/* exercice guidé : retourner l'équation pas à pas */
+/* exercice guidé : retourner l’équation pas à pas */
 const RV=[['d = v × t','t','v',['d','v','t'],'d ÷ v'],['U = R × I','I','R',['U','R','I'],'U ÷ R'],['P = m × g','m','g',['P','m','g'],'P ÷ g'],['E = P × t','P','t',['E','P','t'],'E ÷ t'],['m = ρ × V','V','ρ',['m','ρ','V'],'m ÷ ρ']];
 const RD=[['v = d ÷ t','d','t',['v','d','t'],'v × t'],['ρ = m ÷ V','m','V',['ρ','m','V'],'ρ × V'],['g = P ÷ m','P','m',['g','P','m'],'g × m']];
 const EXOA={vars:()=>({a:PICK([0,1,2,3,4]),b:PICK([0,1,2])}),stages:[
@@ -47,8 +47,8 @@ const EQS=[['d','v','t'],['U','R','I'],['P','m','g'],['E','P','t'],['m','ρ','V'
 const clone=M=>({n:[...M.n],d:[...M.d]});
 function cancel(M){const n=[...M.n],d=[...M.d],sn=[],sd=[];n.forEach((x,i)=>{const j=d.findIndex((y,k)=>y===x&&!sd.includes(k));if(j>=0){sn.push(i);sd.push(j)}});return{st:{n:sn,d:sd},res:{n:n.filter((_,i)=>!sn.includes(i)),d:d.filter((_,i)=>!sd.includes(i))}}}
 function chk(S,M,E){const alone=Mb=>Mb.n.length===1&&Mb.n[0]===M.goal&&!Mb.d.length,has=Mb=>Mb.n.includes(M.goal)||Mb.d.includes(M.goal);
- if(alone(S.L)&&!has(S.R)){S.ans.ok=true;const r=S.R.n.join(' × ')+(S.R.d.length?' ÷ '+S.R.d.join(' ÷ '):'');return E.ok('Bravo : '+M.goal+' = '+r+' (en '+S.n+' opérations).')}if(alone(S.R)&&!has(S.L))return E.say(M.goal+' est seul à droite : échange les membres pour l’écrire à gauche.');return true}
-const DEFA={title:'La balance des équations',kick:'Paillasse virtuelle · retourner une équation',
+ if(alone(S.L)&&!has(S.R)){S.ans.ok=true;const r=S.R.n.join(' × ')+(S.R.d.length?' ÷ '+S.R.d.join(' ÷ '):'');return E.ok('Exact : '+M.goal+' = '+r+' (en '+S.n+' opérations).')}if(alone(S.R)&&!has(S.L))return E.say(M.goal+' est seul à droite : échange les membres pour l’écrire à gauche.');return true}
+const DEFA={title:'La balance des équations',kick:'Paillasse virtuelle : retourner une équation',
 mission(){const e=PICK([0,1,2,3,4,5]),form=PICK([0,1]),[a,b,c]=EQS[e];const start=form?{L:M_([b]),R:M_([a],[c])}:{L:M_([a]),R:M_([b,c])};const pool=form?[a,c]:[b,c];return{e,start,goal:PICK(pool)}},
 init(M){return{L:clone(M.start.L),R:clone(M.start.R),n:0,flash:0,prev:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> isole <b>${M.goal}</b>. Fais la même opération des deux côtés, simplifie, et échange les membres si besoin pour obtenir « ${M.goal} = … ».</p>`,objs(){return[]},

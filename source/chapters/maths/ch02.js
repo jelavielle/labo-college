@@ -26,7 +26,7 @@ const EXO={vars:()=>{const c=CONV[Math.floor(Math.random()*CONV.length)]();const
  QN('Durée',v=>`<p>Un trajet dure ${fr(v.h,2)} h.</p>`,'Durée en minutes ?','min',v=>v.h*60,.001,['1 h = 60 min : multiplie par 60.'],temps,(x,V)=>Math.abs(x-V.h*100)<1e-6?'Une heure fait 60 minutes, pas 100 !':null),
  QN('Vitesse',v=>`<p>Un coureur va à ${v.ms} m/s.</p>`,'Vitesse en km/h ?','km/h',v=>v.ms*3.6,.001,['m/s × 3,6 = km/h.'],vitesses),
  QE(['Utiliser le tableau de conversion.','Convertir des volumes, des durées et des vitesses.'],'Dans <b>Manipuler</b>, place toi-même les chiffres dans le tableau.',()=>principe(1))]};
-const DEF={title:'Le tableau de conversion',kick:'Paillasse virtuelle · déplacer la virgule',
+const DEF={title:'Le tableau de conversion',kick:'Paillasse virtuelle : déplacer la virgule',
 mission(){const c=CONV[Math.floor(Math.random()*CONV.length)]();return{c}},init(M){return{col:M.c[5],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> convertis <b>${fr(M.c[2],3).replace(/,?0+$/,'')} ${M.c[0]}</b> en <b>${M.c[1]}</b>. Le nombre est déjà placé (chiffre des unités dans la colonne « ${M.c[0]} »). Déplace la virgule jusqu’à la bonne colonne, puis valide.</p>`,objs(){return[]},
 draw(S,M){const U=M.c[4],j0=M.c[5];const str=String(M.c[2]).replace('.',',');const [ent,dec='']=str.split(',');const dig={};

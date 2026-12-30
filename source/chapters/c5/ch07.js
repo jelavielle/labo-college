@@ -20,7 +20,7 @@ const EXO={vars:()=>({m:PICK([0,1]),u:PICK([1,2])}),stages:[
  QC('La maison',`<p>Dans une maison, quand une ampoule grille, les autres continuent de fonctionner.</p>`,'Les lampes d’une maison sont branchées :',['en dérivation','en série'],0,{},()=>deriv(0,1,1)),
  QC('Sécurité',`<p>Un élève relie avec un fil les deux bornes de la pile.</p>`,'Que se passe-t-il ?',['un court-circuit : la pile chauffe, c’est dangereux','rien de particulier','les lampes brillent plus'],0,{},()=>court(1)),
  QE(['Reconnaître un circuit en série et en dérivation.','Prévoir l’effet d’une lampe dévissée.','Identifier un court-circuit et son danger.'],'Dans <b>Manipuler</b>, monte les lampes d’un escalier !',()=>deriv(1,1,1))]};
-const DEF={title:'Choisir le bon montage',kick:'Paillasse virtuelle · deux lampes et une pile',
+const DEF={title:'Choisir le bon montage',kick:'Paillasse virtuelle : deux lampes et une pile',
 mission(){return{want:PICK([0,1])}},init(){return{m:0,on1:1,on2:1,k:1,ans:{},tested:0}},
 missionHTML:M=>`<p><b>Mission :</b> ${M.want?'dans une chambre, il faut que <b>chaque lampe continue de briller si l’autre grille</b>.':'pour une guirlande simple, on veut que <b>les deux lampes s’éteignent ensemble</b> si l’une est dévissée.'} Choisis le montage, teste en dévissant une lampe, puis valide.</p>`,objs(){return[]},
 draw(S){let s=S.m?deriv(S.on1,S.on2,S.k):serie(S.on1,S.on2,S.k);return s+T(300,370,S.m?'montage en dérivation':'montage en série',{s:15,b:1})},

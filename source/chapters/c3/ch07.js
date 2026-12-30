@@ -16,7 +16,7 @@ const EXO={vars:()=>({a:PICK([1,2,3,4,6]),h:PICK([.5,1,2,3,5]),U:PICK([230]),I:P
  QN('Énergie en kWh',v=>`<p>Un(e) ${APP[v.a][0]} de ${APP[v.a][1]} W fonctionne ${fr(v.h,1)} h.</p>`,'Énergie consommée ?','kWh',v=>APP[v.a][1]/1000*v.h,.01,['Convertis la puissance en kW : divise par 1 000.','E = P × t.'],energie,(x,V)=>Math.abs(x-APP[V.a][1]*V.h)<1e-6?'Tu as obtenu des Wh : divise par 1 000 pour des kWh.':null),
  QN('Coût',v=>`<p>Le kWh coûte 0,25 €. On consomme ${fr(APP[v.a][1]/1000*v.h,2)} kWh.</p>`,'Coût ?','€',v=>.25*APP[v.a][1]/1000*v.h,.02,['Coût = énergie × prix du kWh.'],compteur),
  QE(['Calculer P = U × I.','Calculer E = P × t en J et en kWh.','Estimer le coût d’une consommation.','Expliquer le rôle du fusible.'],'Dans <b>Manipuler</b>, gère la consommation d’une maison.',()=>fusible(1))]};
-const DEF={title:'Éviter que le disjoncteur saute',kick:'Paillasse virtuelle · tableau électrique',
+const DEF={title:'Éviter que le disjoncteur saute',kick:'Paillasse virtuelle : tableau électrique',
 mission(){return{Imax:PICK([20,25,32])}},init(){return{on:{},trip:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le disjoncteur coupe au-delà de <b>${M.Imax} A</b> (sous 230 V). Allume le plus d’appareils possible <b>sans dépasser</b> cette intensité, et en gardant au moins la bouilloire et le four allumés.</p>`,objs(){return[]},
 draw(S,M){const P=APP.reduce((a,x,i)=>a+(S.on[i]?x[1]:0),0),I=P/230;let s='';APP.forEach((x,i)=>{const cx=60+(i%4)*140,cy=80+Math.floor(i/4)*120;s+=R_(cx-50,cy-40,120,80,S.on[i]?'color-mix(in srgb,var(--energie) 22%,var(--card))':'var(--card)','var(--ink)',10)+T(cx+10,cy-2,x[0],{s:12,b:1})+T(cx+10,cy+20,x[1]+' W',{s:12})});
@@ -24,7 +24,7 @@ draw(S,M){const P=APP.reduce((a,x,i)=>a+(S.on[i]?x[1]:0),0),I=P/230;let s='';APP
 tick(){return false},controls(){return[{label:'Appareils',items:APP.map((x,i)=>({t:x[0],a:'o'+i}))},{label:'Conclure',items:[{t:'Configuration terminée',a:'go'}]}]},
 act(a,S,M,E){if(a[0]==='o'){const i=+a.slice(1);S.on[i]=!S.on[i];const I=APP.reduce((s,x,j)=>s+(S.on[j]?x[1]:0),0)/230;return I>M.Imax?E.err('Disjoncteur ! I = '+fr(I,1)+' A dépasse '+M.Imax+' A.','I'):true}
  const P=APP.reduce((s,x,j)=>s+(S.on[j]?x[1]:0),0),I=P/230;if(!S.on[3]||!S.on[7])return E.say('Il faut au moins la bouilloire et le four.');if(I>M.Imax)return E.err('Trop d’appareils : I = '+fr(I,1)+' A.','I');
- S.ans.ok=true;return E.ok('Bravo : P = '+P+' W, I = P ÷ U = '+fr(I,1)+' A ≤ '+M.Imax+' A.')},
+ S.ans.ok=true;return E.ok('Exact : P = '+P+' W, I = P ÷ U = '+fr(I,1)+' A ≤ '+M.Imax+' A.')},
 hint(){return 'I = P ÷ U : additionne les puissances des appareils allumés, puis divise par 230.'},
 bilan(S){return{items:[[!!S.ans.ok,'Configuration sans coupure']],html:''}},demo:[['f',(S,M,B)=>{B.act('o3');B.act('o7');let P=4500;[0,2,1,5].forEach(i=>{if((P+APP[i][1])/230<=M.Imax){B.act('o'+i);P+=APP[i][1]}});B.act('go')}]]};
 CHAPTER({num:7,level:'c3',theme:'energie',themeName:'3e · '+TN.energie,title:'Puissance et énergie électriques',slides:SLIDES,exo:EXO,manip:DEF});

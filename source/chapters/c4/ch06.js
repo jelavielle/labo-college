@@ -22,14 +22,14 @@ const SIT=[{t:'Une boule est suspendue à un fil. Le fil exerce une force de 3 N
  {t:'La Terre attire un livre posé sur la table : son poids vaut 5 N.',o:[300,230],d:'d',v:5,draw:()=>R_(250,200,100,30,'#2457b0')+L_(150,240,450,240,'var(--ink)',5)},
  {t:'Un ressort pousse une bille vers la gauche avec une force de 2 N.',o:[250,220],d:'l',v:2,draw:()=>C_(230,220,20,'#bbb')+P_('M270 220 l10 -15 l10 30 l10 -30 l10 30 l10 -30 l10 15 L420 220','none','var(--ink)',2.5)+L_(420,180,420,260,'var(--ink)',5)}];
 const DV={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
-const DEF={title:'Représenter une force',kick:'Paillasse virtuelle · échelle 1 cm ↔ 1 N',
+const DEF={title:'Représenter une force',kick:'Paillasse virtuelle : échelle 1 cm ↔ 1 N',
 mission(){return{s:PICK([0,1,2,3])}},init(){return{d:null,v:1,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> ${SIT[M.s].t} Choisis la direction, le sens et la longueur de la flèche (échelle : <b>1 carreau = 1 N</b>).</p>`,objs(){return[]},
 draw(S,M){const Z=SIT[M.s];let s='';for(let x=0;x<=600;x+=30)s+=L_(x,0,x,400,'color-mix(in srgb,var(--mut) 18%,transparent)',1);for(let y=0;y<=400;y+=30)s+=L_(0,y,600,y,'color-mix(in srgb,var(--mut) 18%,transparent)',1);s+=Z.draw();
  if(S.d){const[dx,dy]=DV[S.d];s+=F(Z.o[0],Z.o[1],dx*S.v*30,dy*S.v*30,'var(--matiere)',fr(S.v,0)+' N')}else s+=C_(Z.o[0],Z.o[1],5,'var(--matiere)','none',0);return s},
 tick(){return false},controls(){return[{label:'Sens',items:[{t:'↑',a:'du'},{t:'↓',a:'dd'},{t:'←',a:'dl'},{t:'→',a:'dr'}]},{label:'Longueur',items:[{t:'− 1 carreau',a:'v-'},{t:'+ 1 carreau',a:'v+'}]},{label:'Vérifier',items:[{t:'Valider la force',a:'go'}]}]},
 act(a,S,M,E){const Z=SIT[M.s];if(a[0]==='d'){S.d=a[1];return true}if(a==='v-'){S.v=Math.max(1,S.v-1);return true}if(a==='v+'){S.v=Math.min(8,S.v+1);return true}
- if(a==='go'){if(!S.d)return E.say('Choisis d’abord un sens.');if(S.d!==Z.d)return E.err('Le sens n’est pas le bon : relis la situation.','d');if(S.v!==Z.v)return E.err('La longueur ne correspond pas à la valeur : 1 carreau = 1 N.','v');S.ans.ok=true;return E.ok('Bravo : la force est bien représentée.')}},
+ if(a==='go'){if(!S.d)return E.say('Choisis d’abord un sens.');if(S.d!==Z.d)return E.err('Le sens n’est pas le bon : relis la situation.','d');if(S.v!==Z.v)return E.err('La longueur ne correspond pas à la valeur : 1 carreau = 1 N.','v');S.ans.ok=true;return E.ok('Exact : la force est bien représentée.')}},
 hint(){return 'Une force a un point d’application, une direction, un sens et une valeur (la longueur de la flèche).'},
 bilan(S){return{items:[[!!S.ans.ok,'Force correctement représentée']],html:''}},demo:[['f',(S,M,B)=>{const Z=SIT[M.s];B.act('d'+Z.d);S.v=Z.v;B.act('go')}]]};
 CHAPTER({num:6,level:'c4',theme:'mouvement',themeName:'4e · '+TN.mouvement,title:'Forces et actions mécaniques',slides:SLIDES,exo:EXO,manip:DEF});

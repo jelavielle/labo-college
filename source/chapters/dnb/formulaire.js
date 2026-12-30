@@ -1,7 +1,7 @@
 {
 //@include /home/claude/sites/college/ckit.js
 /* Brevet · Boîte à outils · Le formulaire du brevet : toutes les formules du collège, avec unités et exemples */
-/* formules : [thème, formule, ce qu'elle donne, [[symbole, grandeur, unité]], exemple] */
+/* formules : [thème, formule, ce qu’elle donne, [[symbole, grandeur, unité]], exemple] */
 const F=[
  ['mouvement','v = d ÷ t','la vitesse moyenne',[['v','vitesse','m/s ou km/h'],['d','distance','m ou km'],['t','durée','s ou h']],'100 m en 10 s : v = 10 m/s'],
  ['mouvement','d = v × t','la distance parcourue',[['d','distance','m ou km'],['v','vitesse','m/s ou km/h'],['t','durée','s ou h']],'90 km/h pendant 2 h : d = 180 km'],

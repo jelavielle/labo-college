@@ -15,7 +15,7 @@ const EXO={vars:()=>({UG:PICK([4.5,6,9,12]),U1:PICK([1.5,2,2.5,3]),I1:PICK([.1,.
  QN('Loi des nœuds',v=>`<p>Circuit en dérivation : I₁ = ${fr(v.I1,2)} A, I₂ = ${fr(v.I2,2)} A.</p>`,'Intensité I dans la branche principale ?','A',v=>v.I1+v.I2,.001,['En dérivation : I = I₁ + I₂.'],()=>deriv(null)),
  QN('Série : intensité',v=>`<p>Circuit en série : l’ampèremètre placé avant L1 indique ${fr(v.I,2)} A.</p>`,'Intensité entre L1 et L2 ?','A',v=>v.I,.001,['En série, l’intensité est la même partout.'],()=>serie(null,0)),
  QE(['Brancher un ampèremètre et un voltmètre.','Utiliser les lois de l’intensité et de la tension en série et en dérivation.'],'Dans <b>Manipuler</b>, mesure des tensions dans un circuit en série.',()=>appareils(1))]};
-const DEF={title:'Vérifier la loi d’additivité des tensions',kick:'Paillasse virtuelle · voltmètre',
+const DEF={title:'Vérifier la loi d’additivité des tensions',kick:'Paillasse virtuelle : voltmètre',
 mission(){const UG=PICK([4.5,6,9]),U1=Math.round(UG*PICK([.3,.4,.45,.55,.6])*10)/10;return{UG,U1,U2:Math.round((UG-U1)*10)/10}},init(){return{at:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> branche le voltmètre aux bornes de la pile puis de L1. Déduis-en la tension aux bornes de <b>L2</b> sans la mesurer.</p>`,objs(){return[]},
 draw(S,M){let s=serie(null,1);if(S.at){const P={G:[100,200,'pile',M.UG],L1:[240,90,'L1',M.U1]}[S.at];s+=C_(P[0]+(S.at==='G'?-60:0),P[1]+(S.at==='G'?0:70),24,'var(--card)','var(--ink)',2.5)+T(P[0]+(S.at==='G'?-60:0),P[1]+(S.at==='G'?6:76),'V',{s:16,b:1})+(S.at==='L1'?L_(222,160,214,96,'var(--mut)',1.5)+L_(258,160,266,96,'var(--mut)',1.5):L_(40,190,90,180,'var(--mut)',1.5)+L_(40,210,108,214,'var(--mut)',1.5))+lcd(380,330,170,'U = '+fr(P[3],1)+' V')}return s},

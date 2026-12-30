@@ -8,7 +8,7 @@ const wire=(pts,c='var(--ink)',w=3)=>`<polyline points="${pts.map(p=>p.join(',')
 const res=(x,y,lab='R',vert=false)=>vert?`<rect x="${x-10}" y="${y-28}" width="20" height="56" rx="3" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/>`+T(x+26,y+5,lab,{s:15,b:1}):`<rect x="${x-28}" y="${y-10}" width="56" height="20" rx="3" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/>`+T(x,y-18,lab,{s:15,b:1});
 const meter=(x,y,l,val)=>`<circle cx="${x}" cy="${y}" r="22" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/>`+T(x,y+6,l,{s:17,b:1})+(val!=null?T(x,y-30,val,{s:13,b:1,c:'var(--acc-ink)'}):'');
 const gen=(x,y)=>`<circle cx="${x}" cy="${y}" r="24" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/><line x1="${x-24}" y1="${y}" x2="${x+24}" y2="${y}" style="stroke:var(--ink);stroke-width:2"/>`+T(x-36,y-12,'+',{s:16,b:1})+T(x+36,y-12,'−',{s:16,b:1});
-function electrons(path,n,sp,c='var(--energie)'){// points qui circulent le long d'un chemin fermé
+function electrons(path,n,sp,c='var(--energie)'){// points qui circulent le long d’un chemin fermé
   let L=0;const seg2=[];for(let i=0;i<path.length-1;i++){const[a,b]=[path[i],path[i+1]],d=Math.hypot(b[0]-a[0],b[1]-a[1]);seg2.push([a,b,L,d]);L+=d}let s='';
   for(let k=0;k<n;k++){let u=((k/n)*L+now()*sp)%L;for(const[a,b,l0,d] of seg2){if(u<=l0+d){const q=(u-l0)/d;s+=`<circle cx="${a[0]+(b[0]-a[0])*q}" cy="${a[1]+(b[1]-a[1])*q}" r="3.5" style="fill:${c}"/>`;break}}}return s}
 function circuit(p,R=100,U=6){const I=U/R;let s='';const P=[[120,120],[480,120],[480,300],[120,300],[120,120]];s+=wire(P);
@@ -39,9 +39,9 @@ const EXO={kick:'Exercice',vars:()=>({R:PICK([47,68,100,150,220,330,470]),I:PICK
  {title:'Calculer une tension',kind:'num',html:v=>`<p>Une résistance R = ${v.R} Ω est traversée par un courant d’intensité I = ${v.I} mA.</p>`,q:'Calcule la tension U à ses bornes.',u:'V',a:v=>v.R*v.I/1000,tol:.02,hints:['Convertis d’abord l’intensité en ampères : 1 mA = 0,001 A.','U = R × I.'],frame:ohm},
  {title:'Calculer une intensité',kind:'num',html:v=>`<p>On applique une tension U = ${fr(v.U,1)} V aux bornes d’une résistance R = ${v.R2} Ω.</p>`,q:'Calcule l’intensité I, en mA.',u:'mA',a:v=>v.U/v.R2*1000,tol:.02,hints:['I = U ÷ R donne l’intensité en ampères.','Multiplie par 1 000 pour l’avoir en mA.'],frame:(p,c,v)=>carac(1,v.R2)},
  {title:'Lire une caractéristique',kind:'num',html:v=>`<p>La caractéristique d’une résistance passe par le point U = 6 V, I = ${fr(6/v.R*1000,0)} mA.</p>`,q:'Déduis-en la valeur de R.',u:'Ω',a:v=>6/(Math.round(6/v.R*1000)/1000),tol:.03,hints:['R = U ÷ I, avec I en ampères.'],frame:(p,c,v)=>carac(1,v.R)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Brancher un ampèremètre et un voltmètre.</li><li>Tracer et lire la caractéristique d’une résistance.</li><li>Utiliser la loi d’Ohm U = R × I, avec I en ampères.</li><li>Expliquer l’effet Joule.</li></ul></div><p>Dans <b>Manipuler</b>, trace toi-même la caractéristique d’une résistance inconnue.</p>`,frame:ohm}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Brancher un ampèremètre et un voltmètre.</li><li>Tracer et lire la caractéristique d’une résistance.</li><li>Utiliser la loi d’Ohm U = R × I, avec I en ampères.</li><li>Expliquer l’effet Joule.</li></ul></div><p>Dans <b>Manipuler</b>, trace toi-même la caractéristique d’une résistance inconnue.</p>`,frame:ohm}]};
 /* paillasse : générateur réglable, ampèremètre, voltmètre, résistance inconnue */
-const DEF={title:'Tracer la caractéristique d’une résistance inconnue',kick:'Paillasse virtuelle · générateur réglable et multimètres',
+const DEF={title:'Tracer la caractéristique d’une résistance inconnue',kick:'Paillasse virtuelle : générateur réglable et multimètres',
 mission(){const L=[47,68,82,100,120,150,180,220,270,330],R=PICK(L);const o=new Set([R]);while(o.size<5)o.add(PICK(L));return{R,opts:[...o].sort((a,b)=>a-b)}},
 init(){return{U:0,on:false,pts:[],cal:'mA',ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> la résistance R est inconnue. Règle la tension du générateur, relève à chaque fois la tension U et l’intensité I, puis trouve <b>R</b> grâce à la loi d’Ohm.</p><p class="small">Fais au moins 5 mesures différentes : le graphique se construit tout seul.</p>`,
@@ -65,5 +65,5 @@ demo:[['a','on'],['a','p'],['a','p'],['a','rec'],['a','p'],['a','p'],['a','rec']
 window.CHAP={num:6,level:'c3',drill:'none',chip:'6',theme:'energie',themeName:'3e · L’énergie et ses conversions',title:'Résistance et loi d’Ohm',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

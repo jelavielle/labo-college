@@ -18,7 +18,7 @@ const EXO={vars:()=>({k:PICK([0,1,2]),tr:PICK([0,1,2]),da:PICK([60,80,100]),ta:P
  QC('Qui est le plus rapide ?',v=>`<p>Lucas court 100 m en 15 s. Inès court 100 m en 13 s.</p>`,'Le plus rapide est :',['Inès','Lucas'],0,{1:'Pour la même distance, le plus rapide met le moins de temps.'},vitesse),
  QE(['Reconnaître une trajectoire rectiligne, circulaire, curviligne.','Dire si une vitesse est constante, augmente ou diminue.','Comparer des vitesses.'],'Dans <b>Manipuler</b>, organise une course.',()=>chrono(1,0))]};
 const RUN=[['Tortue',.25,'#3a8a3a'],['Lapin',2.5,'#b0704a'],['Chat',1.2,'#555'],['Cheval',4,'#8a5a2b'],['Enfant',1.6,'#2457b0']];
-const DEF={title:'La course des animaux',kick:'Paillasse virtuelle · chronomètres',
+const DEF={title:'La course des animaux',kick:'Paillasse virtuelle : chronomètres',
 mission(){const ids=[0,1,2,3,4].sort(()=>Math.random()-.5).slice(0,3);return{ids,v:ids.map(i=>RUN[i][1]*(0.8+Math.random()*.4))}},init(){return{t:0,run:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> lance la course sur <b>20 m</b>. Observe les arrivées puis classe les coureurs, du <b>plus rapide</b> au plus lent.</p>`,objs(){return[]},
 draw(S,M){let s=L_(520,60,520,350,'var(--matiere)',3)+T(520,50,'arrivée',{s:12,b:1});M.ids.forEach((id,k)=>{const y=110+k*90,d=Math.min(20,M.v[k]*S.t),x=60+d*23;s+=L_(40,y+18,560,y+18,'var(--mut)',1)+R_(x-20,y-6,40,24,RUN[id][2],'var(--ink)',8)+T(40,y-12,RUN[id][0],{s:13,b:1,a:'start'});

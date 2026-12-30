@@ -13,7 +13,7 @@ Code sous licence (voir `LICENSE`), contenus pédagogiques : voir `LICENCE-CONTE
 
 ## Fabriqué avec
 
-Site réalisé par M. Lavielle avec l'aide de Claude, l'IA d'Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
+Site réalisé par M. Lavielle avec l’aide de Claude, l’IA d’Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
 
 - les bibliothèques embarquées : three.js, polices Atkinson Hyperlegible et Fredoka ;
 - les outils de fabrication : Python, Manim Community, LuaLaTeX, FFmpeg, Playwright ;

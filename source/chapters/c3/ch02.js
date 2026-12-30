@@ -18,7 +18,7 @@ const EXO={vars:()=>({t:PICK([0,1,2,3])}),stages:[
  QC('Le gaz formé',`<p>On met du zinc dans de l’acide chlorhydrique : des bulles se forment. Une allumette approchée produit une petite détonation.</p>`,'Le gaz est :',['du dihydrogène','du dioxygène','du dioxyde de carbone'],0,{},()=>acideMetal(1)),
  QE(['Identifier les ions Cu²⁺, Fe²⁺, Fe³⁺, Cl⁻ et H⁺.','Décrire la réaction d’un acide avec un métal.'],'Dans <b>Manipuler</b>, identifie les ions de solutions inconnues.',()=>tests(1))]};
 const SOLN=[['sulfate de cuivre',[0]],['chlorure de cuivre',[0,3]],['sulfate de fer II',[1]],['chlorure de fer III',[2,3]],['eau salée',[3]],['chlorure de fer II',[1,3]]];
-const DEF={title:'Identifier les ions d’une solution',kick:'Paillasse virtuelle · tests aux réactifs',
+const DEF={title:'Identifier les ions d’une solution',kick:'Paillasse virtuelle : tests aux réactifs',
 mission(){return{s:PICK([0,1,2,3,4,5])}},init(){return{tst:{},sel:{},ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le flacon a perdu son étiquette. Fais les tests nécessaires, puis coche les ions présents et valide.</p>`,objs(){return[]},
 draw(S,M){const io=SOLN[M.s][1];let s=tube(110,100,.6,'color-mix(in srgb,var(--ondes) 22%,transparent)')+T(110,232,'flacon ?',{s:12,b:1});

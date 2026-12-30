@@ -21,12 +21,12 @@ const EXO={vars:()=>({o:PICK([0,1,2,3,4,5]),t:PICK([1,2,4,8])}),stages:[
  QC('Taille de l’ombre',`<p>On rapproche l’objet de la lampe, l’écran restant fixe.</p>`,'L’ombre portée devient :',['plus grande','plus petite','identique'],0,{},()=>ombre(1,160)),
  QN('Distance parcourue',v=>`<p>La lumière parcourt environ 300 000 km chaque seconde.</p>`,v=>`Quelle distance parcourt-elle en ${v.t} s ?`,'km',v=>300000*v.t,.001,['Distance = vitesse × durée.'],annee),
  QE(['Distinguer source primaire et objet diffusant.','Représenter la lumière par des rayons rectilignes.','Expliquer l’ombre portée.','Citer la vitesse de la lumière.'],'Dans <b>Manipuler</b>, règle la taille d’une ombre.',()=>ombre(1,200))]};
-const DEF={title:'Régler la taille d’une ombre',kick:'Paillasse virtuelle · lampe, objet, écran',
+const DEF={title:'Régler la taille d’une ombre',kick:'Paillasse virtuelle : lampe, objet, écran',
 mission(){return{H:PICK([80,100,120,160,200])}},init(){return{d:380,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> l’objet mesure 4 cm. Déplace-le entre la lampe et l’écran pour obtenir une ombre portée de <b>${M.H/10} cm</b> (à 0,5 cm près), puis valide.</p>`,objs(){return[]},
 draw(S){const H=40*(460-60)/(S.d-60);let s=ombre(1,S.d,40,460);s+=lcd(200,20,200,'ombre : '+fr(H/10,1)+' cm');s+=T(S.d,385,'lampe-objet : '+Math.round((S.d-60)/10)+' cm',{s:12,c:'var(--mut)'});return s},
 tick(){return false},controls(){return[{label:'Déplacer l’objet',items:[{t:'◀◀ vers la lampe',a:'-50'},{t:'◀',a:'-10'},{t:'▶',a:'+10'},{t:'vers l’écran ▶▶',a:'+50'}]},{label:'Conclure',items:[{t:'Valider la position',a:'ok'}]}]},
-act(a,S,M,E){if(a==='ok'){const H=40*400/(S.d-60);S.ans.ok=Math.abs(H-M.H)<=5;return S.ans.ok?E.ok('Bravo : ombre de '+fr(H/10,1)+' cm.'):E.err(H<M.H?'Ombre trop petite : rapproche l’objet de la lampe.':'Ombre trop grande : éloigne l’objet de la lampe.','d')}
+act(a,S,M,E){if(a==='ok'){const H=40*400/(S.d-60);S.ans.ok=Math.abs(H-M.H)<=5;return S.ans.ok?E.ok('Exact : ombre de '+fr(H/10,1)+' cm.'):E.err(H<M.H?'Ombre trop petite : rapproche l’objet de la lampe.':'Ombre trop grande : éloigne l’objet de la lampe.','d')}
  S.d=Math.max(110,Math.min(440,S.d+(+a)));return true},
 hint(S,M){return 'Plus l’objet est près de la lampe, plus son ombre est grande.'},
 bilan(S){return{items:[[!!S.ans.ok,'Ombre de la bonne taille']],html:''}},demo:[['f',(S,M,B)=>{S.d=60+40*400/M.H;B.act('ok')}]]};

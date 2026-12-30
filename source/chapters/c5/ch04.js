@@ -23,7 +23,7 @@ const EXO={vars:()=>({k:PICK([0,1,2])}),stages:[
  QC('Ordre des étapes',`<p>On dispose d’eau boueuse et salée et on veut de l’eau pure.</p>`,'Dans quel ordre procéder ?',['décantation, filtration, distillation','distillation, filtration, décantation','filtration, décantation, distillation'],0,{},()=>distil(1)),
  QC('Lire une chromatographie',`<p>Une encre donne trois taches sur le papier.</p>`,'Cette encre est :',['un mélange de trois colorants','un colorant pur'],0,{1:'Un colorant pur donne une seule tache.'},()=>chroma(1)),
  QE(['Choisir entre décantation, filtration, distillation.','Nommer résidu, filtrat, distillat.','Lire un chromatogramme.'],'Dans <b>Manipuler</b>, rends limpide puis pure une eau boueuse salée.',()=>distil(1))]};
-const DEF={title:'Obtenir de l’eau pure à partir d’eau boueuse salée',kick:'Paillasse virtuelle · séparation des constituants',
+const DEF={title:'Obtenir de l’eau pure à partir d’eau boueuse salée',kick:'Paillasse virtuelle : séparation des constituants',
 mission(){return{}},init(){return{st:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> l’eau d’une flaque contient de la terre et du sel. Applique les techniques dans le bon ordre pour obtenir de l’<b>eau pure</b>. Après chaque étape, observe le liquide.</p>`,objs(){return[]},
 draw(S){const d=S.st.includes('dec'),f=S.st.includes('fil'),di=S.st.includes('dis');let col=di?'rgba(200,230,250,.35)':f?clear:d?'rgba(150,110,60,.3)':muddy;let s=beaker(240,130,120,180,.7,col);
@@ -33,7 +33,7 @@ act(a,S,M,E){if(a==='raz'){S.st=[];return true}if(S.st.includes('dis'))return E.
  if(a==='eva'){S.st.push('eva');S.st=[];return E.err('En évaporant, l’eau part dans l’air : tu ne la récupères pas ! Il reste du sel et de la terre. Recommence.','eva')}
  if(a==='dis'&&!S.st.includes('fil'))return E.err('On ne distille pas un liquide boueux : la terre boucherait le montage. Filtre d’abord.','dis');
  if(a==='fil'&&!S.st.includes('dec')){S.st.push('dec');}
- if(!S.st.includes(a))S.st.push(a);if(a==='dis'){S.ans.ok=true;return E.ok('Bravo : décantation, filtration puis distillation donnent de l’eau pure.')}return E.say({dec:'Les plus grosses particules sont au fond.',fil:'Le filtrat est limpide, mais le sel est toujours dissous.'}[a])},
+ if(!S.st.includes(a))S.st.push(a);if(a==='dis'){S.ans.ok=true;return E.ok('Exact : décantation, filtration puis distillation donnent de l’eau pure.')}return E.say({dec:'Les plus grosses particules sont au fond.',fil:'Le filtrat est limpide, mais le sel est toujours dissous.'}[a])},
 hint(){return 'Commence par enlever les solides, termine par la technique qui sépare l’eau des espèces dissoutes.'},
 bilan(S){return{items:[[!!S.ans.ok,'Eau pure obtenue']],html:''}},demo:[['a','dec'],['a','fil'],['a','dis']]};
 CHAPTER({num:4,level:'c5',theme:'matiere',themeName:'5e · '+TN.matiere,title:'Séparer les constituants d’un mélange',slides:SLIDES,exo:EXO,manip:DEF});

@@ -19,7 +19,7 @@ const EXO={vars:()=>({k:PICK([0,1,2,3,4]),V:PICK([10,20,25,40,50])}),stages:[
  QE(['Calculer ρ = m ÷ V et l’utiliser.','Identifier une matière par sa masse volumique.','Prévoir si un objet flotte.'],'Dans <b>Manipuler</b>, identifie le métal d’un cube.',()=>compare(1))]};
 const eprouv=(x,v,obj)=>{const yv=q=>330-q*2.2;let s=`<rect x="${x-24}" y="${yv(v)}" width="48" height="${330-yv(v)}" style="fill:${water}"/>`+P_(`M${x-26} 90 L${x-26} 334 L${x+26} 334 L${x+26} 90`,'none','var(--ink)',2.5);
  for(let g=0;g<=100;g+=5)s+=L_(x+26,yv(g),x+(g%10?18:12),yv(g),'var(--ink)',1.2)+(g%20?'':T(x+34,yv(g)+4,g,{s:10,a:'start'}));if(obj)s+=R_(x-12,306,24,24,obj,'var(--ink)',3);return s+T(x,360,'mL',{s:11,c:'var(--mut)'})};
-const DEF={title:'Identifier un métal',kick:'Paillasse virtuelle · balance et éprouvette',
+const DEF={title:'Identifier un métal',kick:'Paillasse virtuelle : balance et éprouvette',
 mission(){const k=PICK([0,1,2,3,5]);return{k,V:PICK([8,10,12,15,20])}},init(){return{m:false,in:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un petit bloc inconnu est sur la paillasse. Pèse-le, mesure son volume (1 mL = 1 cm³), calcule sa masse volumique et identifie la matière.</p>`,objs(){return[]},
 draw(S,M){const c=MAT[M.k][2];let s=R_(40,300,200,22,'#555')+R_(90,270,100,30,'#111')+T(140,292,S.m?fr(MAT[M.k][1]*M.V,1)+' g':'0,0 g',{s:15,b:1,c:'#7fffb0'});if(S.m&&!S.in)s+=R_(124,238,32,32,c,'var(--ink)',3);

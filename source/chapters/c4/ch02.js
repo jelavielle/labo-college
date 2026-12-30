@@ -22,7 +22,7 @@ const EXO={vars:()=>({m1:PICK([12,24,36]),q:PICK([0,1])}),stages:[
  QC('Ajuster une équation',`<p>On veut ajuster : … H₂ + O₂ → … H₂O</p>`,'Les bons nombres sont :',['2 H₂ + O₂ → 2 H₂O','H₂ + O₂ → H₂O','H₂ + 2 O₂ → 2 H₂O'],0,{1:'Compte les atomes d’oxygène : 2 à gauche, 1 à droite.'},equa),
  QE(['Identifier réactifs et produits.','Mettre en évidence le dioxyde de carbone.','Écrire et ajuster une équation simple.','Utiliser la conservation de la masse.'],'Dans <b>Manipuler</b>, ajuste toi-même des équations.',()=>equa(1))]};
 const fmt=(c,sp)=>(c>1?c+' ':'')+sp;
-const DEF={title:'Ajuster une équation de réaction',kick:'Paillasse virtuelle · compter les atomes',
+const DEF={title:'Ajuster une équation de réaction',kick:'Paillasse virtuelle : compter les atomes',
 mission(){return{r:PICK([0,1,2,3,4])}},init(M){return{c:RX[M.r].c.map(()=>1),ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> ${RX[M.r].n}. Choisis les nombres devant chaque formule pour que <b>chaque sorte d’atome soit autant à gauche qu’à droite</b>.</p>`,objs(){return[]},
 draw(S,M){const R=RX[M.r],all=[...R.s,...R.p];if(S.c.length!==all.length)S.c=all.map(()=>1);const L=R.s.map((x,i)=>fmt(S.c[i],x[0])).join(' + '),Rr=R.p.map((x,i)=>fmt(S.c[R.s.length+i],x[0])).join(' + ');let s=T(300,80,L+'  →  '+Rr,{s:26,b:1});
@@ -31,7 +31,7 @@ draw(S,M){const R=RX[M.r],all=[...R.s,...R.p];if(S.c.length!==all.length)S.c=all
 tick(){return false},controls(S,M){const R=RX[M.r],all=[...R.s,...R.p];return[{label:'Nombres',items:all.flatMap((x,i)=>[{t:'− '+x[0],a:'-'+i},{t:'+ '+x[0],a:'+'+i}])},{label:'Vérifier',items:[{t:'L’équation est ajustée',a:'go'}]}]},
 act(a,S,M,E){const R=RX[M.r];if(a[0]==='+'||a[0]==='-'){const i=+a.slice(1);S.c[i]=Math.max(1,Math.min(6,S.c[i]+(a[0]==='+'?1:-1)));return true}
  if(a==='go'){const all=[...R.s,...R.p],o={};all.forEach((x,i)=>{for(const e in x[1])o[e]=(o[e]||0)+(i<R.s.length?1:-1)*x[1][e]*S.c[i]});const bad=Object.keys(o).find(e=>o[e]);if(bad)return E.err('Les atomes de '+bad+' ne sont pas conservés.','c');
-  const best=R.c,ratio=S.c[0]/best[0];if(!S.c.every((c,i)=>c===best[i]))return E.err('C’est ajusté, mais on cherche les plus petits nombres entiers possibles.','min');S.ans.ok=true;return E.ok('Bravo : équation ajustée !')}},
+  const best=R.c,ratio=S.c[0]/best[0];if(!S.c.every((c,i)=>c===best[i]))return E.err('C’est ajusté, mais on cherche les plus petits nombres entiers possibles.','min');S.ans.ok=true;return E.ok('Exact : équation ajustée !')}},
 hint(S,M){return 'Commence par l’atome qui n’apparaît que dans une espèce de chaque côté, garde l’oxygène pour la fin.'},
 bilan(S){return{items:[[!!S.ans.ok,'Équation ajustée']],html:''}},demo:[['f',(S,M,B)=>{S.c=RX[M.r].c.slice();B.act('go')}]]};
 CHAPTER({num:2,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Les transformations chimiques',slides:SLIDES,exo:EXO,manip:DEF});

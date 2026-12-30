@@ -17,7 +17,7 @@ const EXO={vars:()=>({d:PICK([150,300,450,600,900]),t:PICK([30,60,90]),ms:PICK([
  QN('Convertir en m/s',v=>`<p>Un train roule à ${v.kmh} km/h.</p>`,'Sa vitesse en m/s ?','m/s',v=>v.kmh/3.6,.01,['km/h ÷ 3,6 = m/s.'],formule),
  QC('Relativité',`<p>Dans un escalator qui monte, Léa reste immobile sur sa marche.</p>`,'Par rapport au sol du magasin, Léa est :',['en mouvement','immobile'],0,{1:'Par rapport à la marche oui ; par rapport au sol, elle monte.'},()=>relat(.2)),
  QE(['Calculer une vitesse v = d ÷ t.','Convertir m/s et km/h.','Décrire un mouvement par rapport à un objet de référence.'],'Dans <b>Manipuler</b>, deviens radar !',()=>formule(1))]};
-const DEF={title:'Contrôle radar devant l’école',kick:'Paillasse virtuelle · deux repères et un chronomètre',
+const DEF={title:'Contrôle radar devant l’école',kick:'Paillasse virtuelle : deux repères et un chronomètre',
 mission(){return{v:PICK([8,10,12,14,15,16])}},init(){return{run:false,t:0,t1:null,t2:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> deux repères sont espacés de <b>50 m</b>. Mesure la durée mise par la voiture pour aller de l’un à l’autre, calcule sa vitesse en km/h et dis si elle respecte la limite de <b>50 km/h</b>.</p>`,objs(){return[]},
 draw(S,M){let s=L_(20,300,580,300,'var(--ink)',3)+L_(150,200,150,320,'var(--matiere)',3)+L_(450,200,450,320,'var(--matiere)',3)+T(150,190,'repère A',{s:12,b:1})+T(450,190,'repère B',{s:12,b:1})+T(300,330,'50 m',{s:13,b:1})+arrow(160,320,440,320,'var(--mut)');

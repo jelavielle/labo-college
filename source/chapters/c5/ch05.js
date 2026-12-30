@@ -21,7 +21,7 @@ const EXO={vars:()=>({d:PICK([100,200,400,800,1500]),t:PICK([20,40,50,80,100]),k
  QN('Vitesse en km/h',v=>`<p>Un car parcourt ${v.km} km en ${fr(v.h,1)} h.</p>`,'Calcule sa vitesse moyenne.','km/h',v=>v.km/v.h,.01,['v = d ÷ t, avec d en km et t en h.'],vit),
  QC('Relativité',`<p>Tu es assis dans un train qui roule.</p>`,'Par rapport au quai, tu es :',['en mouvement','immobile'],0,{1:'Par rapport au train, oui ; par rapport au quai, tu bouges avec le train.'},()=>ref(.3)),
  QE(['Décrire une trajectoire.','Reconnaître un mouvement uniforme, accéléré ou ralenti.','Calculer une vitesse moyenne v = d ÷ t.','Dire qu’un mouvement dépend de l’objet de référence.'],'Dans <b>Manipuler</b>, chronomètre une petite voiture.',()=>chrono(1,'uniforme'))]};
-const DEF={title:'Mesurer la vitesse d’une petite voiture',kick:'Paillasse virtuelle · mètre ruban et chronomètre',
+const DEF={title:'Mesurer la vitesse d’une petite voiture',kick:'Paillasse virtuelle : mètre ruban et chronomètre',
 mission(){return{v:PICK([.4,.5,.6,.8,1,1.2])}},init(){return{run:false,t:0,x:0,stop:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> la petite voiture roule à vitesse constante sur une piste de <b>2,00 m</b>. Lance-la et le chronomètre, arrête-le à l’arrivée, puis calcule sa vitesse.</p>`,objs(){return[]},
 draw(S,M){let s=L_(40,250,560,250,'var(--ink)',3);for(let i=0;i<=10;i++)s+=L_(60+i*48,250,60+i*48,i%5?258:264)+(i%5?'':T(60+i*48,282,fr(i*.2,1)+' m',{s:11,c:'var(--mut)'}));s+=L_(540,150,540,250,'var(--matiere)',3)+T(540,140,'arrivée',{s:12,b:1});

@@ -21,7 +21,7 @@ for lv in C['levels']:
 <noscript>Cette page nécessite JavaScript.</noscript>
 <script>{G}</script><script>{KK}</script><script>{src}</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>{TY}</script></body></html>'''
         os.makedirs(f"{OUT}/{lv['id']}",exist_ok=True);open(f"{OUT}/{lv['id']}/{n}.html",'w').write(html);pages[(lv['id'],n)]=1;print('built',lv['id'],n)
-# activités d'une page (pour le panneau de l'accueil)
+# activités d’une page (pour le panneau de l’accueil)
 def acts(lv,n):
     if (lv,n) not in pages:return []
     s=open(f'{OUT}/{lv}/{n}.html').read();out=[]
@@ -32,7 +32,7 @@ def acts(lv,n):
         if 'manip:' in call:out.append(['manip','Paillasse : Manipuler',f'{lv}/{n}.html#paillasse'])
         return out
     for tid,lab,ty in re.findall(r"\{id:'([\w-]+)',label:'([^']+)',type:'(\w+)'",s):
-        lab=re.sub(r'\s*[🖐🎲]','',lab).strip()
+        lab=re.sub(r'\s*[🖐]','',lab).strip()
         if ty=='slides' and tid!='cours':out.append(['anim','Animation : '+lab,f'{lv}/{n}.html#{tid}'])
         elif ty=='exo':out.append(['exo',lab,f'{lv}/{n}.html#{tid}'])
         elif ty=='manip':out.append(['manip','Paillasse : '+lab,f'{lv}/{n}.html#{tid}'])

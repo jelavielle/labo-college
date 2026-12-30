@@ -22,7 +22,7 @@ const EXO={vars:()=>({d:PICK([0,1,2,4]),r:PICK([0,1,2,3,4,5,6,7,8]),E:PICK([100,
  QC('Énergie utile',v=>`<p>On s’intéresse à ${DEV[v.d].n}.</p>`,'Quelle est la forme d’énergie utile produite ?',['électrique','lumineuse','cinétique (mouvement)','thermique'],v=>({ele:0,lum:1,cin:2,the:3})[DEV[v.d].o[0][0]],{},(p,c,v)=>chain(DEV[v.d].src,DEV[v.d].c,[],1)),
  QN('Conservation',v=>`<p>Une lampe reçoit ${v.E} J d’énergie électrique. Elle restitue ${v.pc} % de cette énergie sous forme lumineuse.</p>`,'Énergie thermique perdue ?','J',v=>v.E*(100-v.pc)/100,.001,['Énergie lumineuse = '+'pourcentage × énergie reçue ; le reste est thermique.','L’énergie se conserve : reçue = lumineuse + thermique.'],p=>conserv(1)),
  QE(['Citer des formes d’énergie.','Classer une source en renouvelable ou non.','Construire une chaîne énergétique.','Dire que l’énergie se conserve.'],'Dans <b>Manipuler</b>, construis toi-même des chaînes énergétiques.',()=>chain('vent','éolienne',[['ele',1],['the',0]],1))]};
-const DEF={title:'Construire une chaîne énergétique',kick:'Paillasse virtuelle · convertisseurs',
+const DEF={title:'Construire une chaîne énergétique',kick:'Paillasse virtuelle : convertisseurs',
 mission(){return{d:PICK([0,1,2,3,4])}},init(){return{inp:null,out:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> construis la chaîne énergétique de <b>${DEV[M.d].n}</b>. Choisis la forme d’énergie <b>reçue</b>, puis les formes d’énergie <b>produites</b> (utile et perdue), puis valide.</p>`,objs(){return[]},
 draw(S,M){const D=DEV[M.d];let s=oval(84,202,D.src)+box(230,180,140,D.c,'color-mix(in srgb,var(--energie) 18%,var(--card))');
@@ -33,7 +33,7 @@ act(a,S,M,E){const D=DEV[M.d];if(a==='raz'){S.inp=null;S.out=[];S.ans={};return 
  if(a[0]==='i'){S.inp=a.slice(1);return true}if(a[0]==='o'&&FORM[a.slice(1)]){const k=a.slice(1);if(S.out.includes(k))S.out=S.out.filter(x=>x!==k);else if(S.out.length<3)S.out.push(k);return true}
  if(a==='valid'){if(!S.inp||!S.out.length)return E.say('Complète d’abord la chaîne.');if(S.inp!==D.in)return E.err('Quelle forme d’énergie entre dans '+D.c+' ? Pense à ce qui l’alimente : '+D.src+'.','in');
   const want=D.o.map(o=>o[0]).sort().join(),got=[...S.out].sort().join();if(want!==got)return E.err(D.o.some(o=>!o[1])&&!S.out.includes(D.o.find(o=>!o[1])?.[0])?'N’oublie pas l’énergie perdue : le convertisseur chauffe.':'Revois les formes produites par '+D.c+'.','out');
-  S.ans.ok=true;return E.ok('Bravo : '+D.src+' → '+D.c+' → '+D.o.map(o=>FORM[o[0]][0].split(' ')[0]+(o[1]?' (utile)':' (perdue)')).join(' + ')+'.')}},
+  S.ans.ok=true;return E.ok('Exact : '+D.src+' → '+D.c+' → '+D.o.map(o=>FORM[o[0]][0].split(' ')[0]+(o[1]?' (utile)':' (perdue)')).join(' + ')+'.')}},
 hint(S,M){return 'Presque tous les convertisseurs chauffent un peu : il y a souvent de l’énergie thermique perdue.'},
 bilan(S){return{items:[[!!S.ans.ok,'Chaîne énergétique correcte']],html:''}},
 demo:[['f',(S,M,B)=>{const D=DEV[M.d];B.act('i'+D.in);D.o.forEach(o=>B.act('o'+o[0]));B.act('valid')}]]};

@@ -49,9 +49,9 @@ const EXO={kick:'Exercice',vars:()=>({s:PICK([0,1,2]),m:PICK([50,120,250,400]),k
  {title:'Lire un palier',kind:'num',html:v=>`<p>On a chauffé ${SUB[v.s].n} solide et tracé sa température en fonction du temps.</p>`,q:'Lis la température de fusion sur la courbe.',u:'°C',a:v=>SUB[v.s].tf||1e-9,tol:.02,atol:.3,hints:['Cherche la partie horizontale de la courbe.','Pendant la fusion, la température reste constante : lis sa valeur sur l’axe vertical.'],frame:(p,c,v)=>palier(1,SUB[v.s].tf,SUB[v.s].n)},
  {title:'Corps pur ou mélange ?',kind:'choice',html:`<p>Pendant la solidification d’un liquide, la température baisse régulièrement, sans jamais rester constante.</p>`,q:'Ce liquide est :',opts:['un mélange','un corps pur'],a:0,why:{1:'Un corps pur présente un palier de température pendant son changement d’état.'},frame:p=>palier(1,0,'eau')},
  {title:'Conservation de la masse',kind:'num',html:v=>`<p>On met ${v.m} g d’eau liquide au congélateur. Toute l’eau se transforme en glace.</p>`,q:'Quelle est la masse de glace obtenue ?',u:'g',a:v=>v.m,tol:.001,hints:['La masse se conserve lors d’un changement d’état.'],ko:(x,v)=>x>v.m?'La glace prend plus de place, mais sa masse ne change pas.':null,frame:balance},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire les trois états avec le modèle particulaire.</li><li>Nommer les six changements d’état.</li><li>Lire un palier de température et reconnaître un corps pur.</li><li>Dire que la masse se conserve, pas forcément le volume.</li></ul></div><p>Dans <b>Manipuler</b>, chauffe toi-même un solide et trace sa courbe.</p>`,frame:etats}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire les trois états avec le modèle particulaire.</li><li>Nommer les six changements d’état.</li><li>Lire un palier de température et reconnaître un corps pur.</li><li>Dire que la masse se conserve, pas forcément le volume.</li></ul></div><p>Dans <b>Manipuler</b>, chauffe toi-même un solide et trace sa courbe.</p>`,frame:etats}]};
 /* paillasse : chauffer un solide, relever la température, trouver le palier */
-const DEF={title:'Chauffer un solide et suivre sa température',kick:'Paillasse virtuelle · thermomètre et chronomètre',
+const DEF={title:'Chauffer un solide et suivre sa température',kick:'Paillasse virtuelle : thermomètre et chronomètre',
 mission(){const s=PICK([0,1,2]);return{s,tf:SUB[s].tf,t0:SUB[s].t0,L:5+Math.random()*2}},
 init(){return{t:0,th:null,on:false,fus:0,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> chauffe <b>${SUB[M.s].n}</b> solide au bain-marie. Allume le chauffage, relève la température <b>régulièrement</b> (au moins 8 relevés), puis donne la <b>température de fusion</b>.</p><p class="small">Le graphique se construit avec tes relevés.</p>`,
@@ -83,5 +83,5 @@ demo:[['a','heat'],['f',(S,M)=>{for(let i=0;i<10;i++){S.t+=60;DEF.tick(2,S,M);S.
 window.CHAP={num:1,level:'c5',drill:'none',chip:'1',theme:'matiere',themeName:'5e · Organisation et transformations de la matière',title:'États de la matière et changements d’état',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

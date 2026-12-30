@@ -18,7 +18,7 @@ const EXO={vars:()=>({s:PICK([0,1,2,3,5,7]),ph:PICK([1,4,7,9,13])}),stages:[
  QC('Une solution de la maison',v=>`<p>Le papier pH donne ${SOL[v.s][1]} pour ${SOL[v.s][0]}.</p>`,'Cette solution est :',['acide','neutre','basique'],v=>cls(SOL[v.s][1]),{},(p,c,v)=>`<g transform="translate(0,20)">${echelle(1,Math.round(SOL[v.s][1]))}</g>`),
  QC('Dilution',`<p>On dilue dix fois une solution de pH 3.</p>`,'Son nouveau pH peut valoir :',['4','2','3','10'],0,{},dilu),
  QE(['Utiliser l’échelle de pH.','Mesurer un pH avec du papier pH.','Prévoir l’effet d’une dilution.','Respecter les règles de sécurité.'],'Dans <b>Manipuler</b>, teste des solutions de la maison.',()=>echelle(1))]};
-const DEF={title:'Tester des solutions de la maison',kick:'Paillasse virtuelle · papier pH',
+const DEF={title:'Tester des solutions de la maison',kick:'Paillasse virtuelle : papier pH',
 mission(){return{idx:[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5).slice(0,6)}},init(){return{tested:{},sel:null,cl:{},err:0,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> teste chaque flacon avec le papier pH, puis classe-le : <b>acide, neutre ou basique</b>.</p>`,objs(){return[]},
 draw(S,M){let s='';M.idx.forEach((i,k)=>{const x=60+k*96,ph=SOL[i][1];s+=tube(x,60,.6,'color-mix(in srgb,var(--ondes) 25%,transparent)')+T(x,182,SOL[i][0].split(' ')[0],{s:11,b:1})+T(x,198,SOL[i][0].split(' ').slice(1).join(' '),{s:10});
@@ -27,7 +27,7 @@ draw(S,M){let s='';M.idx.forEach((i,k)=>{const x=60+k*96,ph=SOL[i][1];s+=tube(x,
 tick(){return false},controls(S,M){return[{label:'Flacon',items:M.idx.map(i=>({t:SOL[i][0],a:'s'+i}))},{label:'Action',items:[{t:'Tester au papier pH',a:'test'},{t:'Acide',a:'c0'},{t:'Neutre',a:'c1'},{t:'Basique',a:'c2'}]}]},
 act(a,S,M,E){if(a[0]==='s'){S.sel=+a.slice(1);return E.say('Flacon choisi : '+SOL[S.sel][0]+'.')}if(S.sel==null)return E.say('Choisis d’abord un flacon.');
  if(a==='test'){S.tested[S.sel]=1;return E.say('Le papier indique pH '+fr(SOL[S.sel][1],SOL[S.sel][1]%1?1:0)+'.')}
- if(a[0]==='c'){if(!S.tested[S.sel])return E.say('Teste d’abord ce flacon.');const c=+a[1];if(c!==cls(SOL[S.sel][1])){S.err++;return E.err('Compare le pH à 7.','c')}S.cl[S.sel]=c;if(M.idx.every(i=>S.cl[i]!=null)){S.ans.ok=true;return E.ok('Bravo : tous les flacons sont classés.')}return E.say('Bien classé.')}},
+ if(a[0]==='c'){if(!S.tested[S.sel])return E.say('Teste d’abord ce flacon.');const c=+a[1];if(c!==cls(SOL[S.sel][1])){S.err++;return E.err('Compare le pH à 7.','c')}S.cl[S.sel]=c;if(M.idx.every(i=>S.cl[i]!=null)){S.ans.ok=true;return E.ok('Exact : tous les flacons sont classés.')}return E.say('Bien classé.')}},
 hint(){return 'pH inférieur à 7 : acide ; égal à 7 : neutre ; supérieur à 7 : basique.'},
 bilan(S){return{items:[[!!S.ans.ok,'Tous les flacons classés'],[S.err===0,'Sans erreur']],html:''}},demo:[['f',(S,M,B)=>{M.idx.forEach(i=>{B.act('s'+i);B.act('test');B.act('c'+cls(SOL[i][1]))})}]]};
 CHAPTER({num:4,level:'c4',theme:'matiere',themeName:'4e · '+TN.matiere,title:'Acides, bases et pH',slides:SLIDES,exo:EXO,manip:DEF});

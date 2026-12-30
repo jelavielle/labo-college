@@ -29,7 +29,7 @@ const EXO={vars:()=>({v:PICK([25,35,40,55,65,80]),v1:PICK([30,40,50]),dv:PICK([1
  QN('Volume d’un caillou',v=>`<p>Le niveau de l’eau passe de ${v.v1} mL à ${v.v1+v.dv} mL quand on plonge un caillou.</p>`,'Volume du caillou ?','mL',v=>v.dv,.001,['V(caillou) = V₂ − V₁.'],(p,c,v)=>eprouv(200,v.v1)+eprouv(400,v.v1+v.dv,1)),
  QN('Convertir',v=>`<p>Un melon a une masse de ${fr(v.kg,2)} kg.</p>`,'Sa masse en grammes ?','g',v=>v.kg*1000,.001,['1 kg = 1 000 g.'],masse),
  QE(['Reconnaître les trois états de la matière.','Mesurer une masse et un volume.','Mesurer le volume d’un solide par déplacement d’eau.'],'Dans <b>Manipuler</b>, mesure le volume d’un caillou mystère.',()=>caillou(1))]};
-const DEF={title:'Mesurer le volume d’un caillou',kick:'Paillasse virtuelle · éprouvette graduée',
+const DEF={title:'Mesurer le volume d’un caillou',kick:'Paillasse virtuelle : éprouvette graduée',
 mission(){return{v1:PICK([30,40,45,50]),vc:PICK([10,15,20,25,30])}},init(){return{in:0,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> lis le volume d’eau, plonge le caillou dans l’éprouvette, lis le nouveau volume et déduis le <b>volume du caillou</b>.</p>`,objs(){return[]},
 draw(S,M){let s=eprouv(260,M.v1+(S.in?M.vc:0),S.in);if(!S.in)s+=P_('M470 300 Q466 284 480 278 Q498 274 500 290 Q496 308 470 300 Z','#8a8578','var(--ink)',1.5)+T(485,330,'caillou',{s:12,b:1});

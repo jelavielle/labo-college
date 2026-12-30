@@ -30,7 +30,7 @@ const EXO={vars:()=>({o:PICK([0,1,2,3,4,5]),ca:PICK([45,78,120,240,486]),v:PICK(
  QC('Après évaporation',`<p>Après évaporation complète d’un liquide, il ne reste rien dans la coupelle.</p>`,'Ce liquide était probablement :',['un corps pur','un mélange'],0,{1:'Un mélange d’eau et de solides dissous laisse un résidu.'},()=>evap(1)),
  QE(['Distinguer corps pur et mélange.','Distinguer mélange homogène et hétérogène.','Lire une étiquette d’eau minérale.','Utiliser le test au sulfate de cuivre anhydre.'],'Dans <b>Manipuler</b>, retrouve le flacon d’eau distillée.',()=>modele(1))]};
 const FL=['eau distillée','eau minérale','eau salée','alcool (éthanol)'];
-const DEF={title:'Retrouver le flacon d’eau distillée',kick:'Paillasse virtuelle · tests et évaporation',
+const DEF={title:'Retrouver le flacon d’eau distillée',kick:'Paillasse virtuelle : tests et évaporation',
 mission(){const o=[0,1,2,3].sort(()=>Math.random()-.5);return{o}},init(){return{sel:0,tests:{},ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> quatre flacons incolores, A à D, ont perdu leur étiquette. Un seul contient de l’<b>eau distillée</b>. Utilise le test au sulfate de cuivre anhydre et l’évaporation pour le retrouver.</p>`,objs(){return[]},
 draw(S,M){let s='';for(let i=0;i<4;i++){const x=90+i*130,on=S.sel===i;s+=R_(x-30,110,60,110,on?'color-mix(in srgb,var(--acc) 15%,var(--card))':'rgba(230,240,250,.6)',on?'var(--acc)':'var(--ink)',10,on?3:2)+T(x,250,'ABCD'[i],{s:20,b:1});
@@ -41,7 +41,7 @@ controls(S,M){return[{label:'Flacon',items:[0,1,2,3].map(i=>({t:'ABCD'[i],a:'s'+
 act(a,S,M,E){if(a[0]==='s'){S.sel=+a[1];return true}const f=M.o[S.sel];S.tests[S.sel]=S.tests[S.sel]||{};
  if(a==='cu'){S.tests[S.sel].cu=f!==3;return E.say('Flacon '+'ABCD'[S.sel]+' : le sulfate de cuivre '+(f!==3?'bleuit : il y a de l’eau.':'reste blanc : pas d’eau.'))}
  if(a==='ev'){S.tests[S.sel].ev=f===1||f===2;return E.say('Flacon '+'ABCD'[S.sel]+' : '+(f===1||f===2?'il reste un résidu solide.':'il ne reste rien.'))}
- if(a[0]==='r'){const i=+a[1];if(Object.keys(S.tests).length<2)return E.say('Fais d’abord des tests.');S.ans.ok=M.o[i]===0;return S.ans.ok?E.ok('Bravo : le flacon '+'ABCD'[i]+' fait bleuir le sulfate de cuivre et ne laisse aucun résidu.'):E.err('Il faut deux conditions : de l’eau (sulfate bleu) et aucun résidu.','r')}},
+ if(a[0]==='r'){const i=+a[1];if(Object.keys(S.tests).length<2)return E.say('Fais d’abord des tests.');S.ans.ok=M.o[i]===0;return S.ans.ok?E.ok('Exact : le flacon '+'ABCD'[i]+' fait bleuir le sulfate de cuivre et ne laisse aucun résidu.'):E.err('Il faut deux conditions : de l’eau (sulfate bleu) et aucun résidu.','r')}},
 hint(S,M){return 'L’eau distillée bleuit le sulfate de cuivre et ne laisse pas de résidu. L’alcool s’évapore sans résidu mais ne bleuit pas le sulfate.'},
 bilan(S,M){return{items:[[Object.keys(S.tests).length>=3,'Plusieurs flacons testés'],[!!S.ans.ok,'Eau distillée retrouvée','flacon '+'ABCD'[M.o.indexOf(0)]]],html:'<p class="small">Corps pur : une seule espèce chimique, aucun résidu à l’évaporation.</p>'}},
 demo:[['f',(S,M,B)=>{for(let i=0;i<4;i++){B.act('s'+i);B.act('cu');B.act('ev')}B.act('r'+M.o.indexOf(0))}]]};

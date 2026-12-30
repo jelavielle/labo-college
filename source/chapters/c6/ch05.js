@@ -19,7 +19,7 @@ const EXO={vars:()=>({n:PICK([3,6,9,12,15]),m:PICK([0,1,2])}),stages:[
  QC('Le vide',v=>`<p>${['Sur la Lune, il n’y a pas d’air.','Dans l’espace, deux astronautes sans radio sont face à face.','Un réveil sonne dans une cloche vidée de son air.'][v.m]}</p>`,'Peut-on entendre un son ?',['non : le son ne se propage pas dans le vide','oui : le son se propage partout'],0,{},()=>vide(.5)),
  QN('L’orage',v=>`<p>On compte ${v.n} secondes entre l’éclair et le tonnerre.</p>`,'À quelle distance est l’orage, environ ?','km',v=>v.n/3,.001,['Distance (km) ≈ secondes ÷ 3.'],vites),
  QE(['Dire qu’un son est produit par une vibration.','Dire que le son ne se propage pas dans le vide.','Comparer les vitesses de la lumière et du son.','Estimer la distance d’un orage.'],'Dans <b>Manipuler</b>, chronomètre un orage.',()=>vites(1))]};
-const DEF={title:'À quelle distance est l’orage ?',kick:'Paillasse virtuelle · chronomètre',
+const DEF={title:'À quelle distance est l’orage ?',kick:'Paillasse virtuelle : chronomètre',
 mission(){return{d:PICK([1,1.5,2,3,4,5])}},init(){return{t:-1,flash:0,heard:0,stop:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> déclenche l’orage. Lance le chronomètre à l’<b>éclair</b>, arrête-le au <b>tonnerre</b>, puis estime la distance de l’orage.</p>`,objs(){return[]},
 draw(S,M){const T0=M.d*1000/340;let s=R_(0,0,600,400,S.t>=0&&S.t<.25?'rgba(255,255,220,.8)':'color-mix(in srgb,#334 12%,var(--card))','none',0);

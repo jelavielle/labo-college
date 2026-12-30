@@ -1,4 +1,4 @@
-/* Labo Collège : petite boîte à outils commune aux chapitres (dessins, raccourcis d'étapes) */
+/* Labo Collège : petite boîte à outils commune aux chapitres (dessins, raccourcis d’étapes) */
 const {t:T,arrow,bubble,ease,seg,lerp,plot}=G;
 const fr=(x,d=1)=>(+x).toFixed(d).replace('.',',').replace('-','−');
 const now=()=>performance.now()/1000;
@@ -42,15 +42,15 @@ const QMARK=()=>C_(300,190,90,'color-mix(in srgb,var(--acc) 10%,var(--card))','v
 const SL=(title,dur,html,frame)=>({title,dur,html,frame});
 const QC=(title,html,q,opts,a,why,frame,hints)=>({title,kind:'choice',html,q,opts,a,why,frame,hints});
 const QN=(title,html,q,u,a,tol,hints,frame,ko)=>({title,kind:'num',html,q,u,a,tol,hints,frame,ko});
-const QE=(items,next,frame)=>({title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`+(next?`<p>${next}</p>`:''),frame});
+const QE=(items,next,frame)=>({title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`+(next?`<p>${next}</p>`:''),frame});
 function CHAPTER(o){window.CHAP={num:o.num,level:o.level,drill:'none',chip:String(o.num),theme:o.theme,themeName:o.themeName,title:o.title,tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:o.slides},
  ...(o.exo?[{id:'exercice',label:'Exercice guidé',type:'exo',kick:'Exercice',...o.exo}]:[]),
- ...(o.exo2?[{id:'entraine',label:'Entraîne-toi 🎲',type:'exo',kick:'Entraînement',...o.exo2}]:[]),
- ...(o.manip?[{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:o.manip}]:[])]}}
+ ...(o.exo2?[{id:'entraine',label:'Entraîne-toi',type:'exo',kick:'Entraînement',...o.exo2}]:[]),
+ ...(o.manip?[{id:'paillasse',label:'Manipuler',type:'manip',def:o.manip}]:[])]}}
 const TN={matiere:'Organisation et transformations de la matière',mouvement:'Mouvement et interactions',energie:'L’énergie et ses conversions',ondes:'Des signaux pour observer et communiquer'};
 /* manip « trier des cartes » : items [[texte, n° de bac, explication]], bacs [noms] */
-function SORTER(o){const nb=o.bins.length,W=560/nb;return{title:o.title,kick:o.kick||'Paillasse virtuelle · tri',
+function SORTER(o){const nb=o.bins.length,W=560/nb;return{title:o.title,kick:o.kick||'Paillasse virtuelle : tri',
  mission(){const idx=o.items.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,o.n||8);return{idx}},init(){return{sel:null,pl:{},err:0,ans:{}}},
  missionHTML:M=>`<p><b>Mission :</b> ${o.mission} Clique sur une carte, puis sur le bon bac.</p>`,objs(){return[]},
  draw(S,M){let s='';o.bins.forEach((b,j)=>{const x=20+j*W;s+=R_(x+4,150,W-8,240,`color-mix(in srgb,${o.colors?.[j]||'var(--acc)'} 8%,var(--card))`,'var(--ink)',12)+T(x+W/2,176,b,{s:14,b:1});
@@ -60,6 +60,6 @@ function SORTER(o){const nb=o.bins.length,W=560/nb;return{title:o.title,kick:o.k
  tick(){return false},controls(S,M){return[{label:'Cartes',items:M.idx.filter(i=>S.pl[i]==null).map(i=>({t:o.items[i][0],a:'c'+i}))},{label:'Bacs',items:o.bins.map((b,j)=>({t:'→ '+b,a:'b'+j}))}]},
  act(a,S,M,E){if(a[0]==='c'){S.sel=+a.slice(1);return E.say('Carte choisie : '+o.items[S.sel][0]+'. Choisis un bac.')}
   if(a[0]==='b'){if(S.sel==null)return E.say('Choisis d’abord une carte.');const it=o.items[S.sel],j=+a.slice(1);if(it[1]!==j){S.err++;return E.err(it[2]||'Ce n’est pas le bon bac.','b'+S.sel)}
-   S.pl[S.sel]=j;S.sel=null;if(M.idx.every(i=>S.pl[i]!=null)){S.ans.ok=true;return E.ok('Bravo, tout est trié'+(S.err?' ('+S.err+' erreur'+(S.err>1?'s':'')+' en route).':' sans erreur !'))}return E.say('Bien placé.')}},
+   S.pl[S.sel]=j;S.sel=null;if(M.idx.every(i=>S.pl[i]!=null)){S.ans.ok=true;return E.ok('Tout est trié'+(S.err?' ('+S.err+' erreur'+(S.err>1?'s':'')+' en route).':' sans erreur !'))}return E.say('Bien placé.')}},
  hint(){return o.hint||'Relis la définition de chaque bac.'},bilan(S){return{items:[[!!S.ans.ok,'Toutes les cartes triées'],[S.err===0,'Sans erreur',S.err+' erreur(s)']],html:''}},
  demo:[['f',(S,M,B)=>{M.idx.forEach(i=>{B.act('c'+i);B.act('b'+o.items[i][1])})}]]}}

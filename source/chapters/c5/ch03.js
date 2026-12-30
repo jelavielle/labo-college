@@ -24,7 +24,7 @@ const EXO={vars:()=>({me:PICK([100,150,200,250,300]),ms:PICK([5,10,15,20,30]),V:
  QC('Miscibilité',`<p>On verse de l’huile dans de l’eau et on agite. Après quelques minutes, on observe deux couches.</p>`,'L’eau et l’huile sont :',['non miscibles','miscibles'],0,{1:'Miscibles : un seul liquide homogène.'},()=>miscible(1)),
  QE(['Utiliser les mots soluté, solvant, solution.','Dire que la masse se conserve lors d’une dissolution.','Utiliser la solubilité et reconnaître une solution saturée.','Distinguer liquides miscibles et non miscibles.'],'Dans <b>Manipuler</b>, mesure toi-même une solubilité.',()=>sature(1))]};
 const SOLU=[['sel',360],['sucre',2000],['bicarbonate',96],['sulfate de cuivre',320]];
-const DEF={title:'Mesurer la solubilité d’un solide',kick:'Paillasse virtuelle · balance et spatule',
+const DEF={title:'Mesurer la solubilité d’un solide',kick:'Paillasse virtuelle : balance et spatule',
 mission(){const i=PICK([0,2,3]);return{i,s:SOLU[i][1]}},init(){return{m:0,ans:{},stir:0}},
 missionHTML:M=>`<p><b>Mission :</b> dans <b>100 mL d’eau</b>, ajoute du ${SOLU[M.i][0]} par petites quantités en agitant, jusqu’à ce qu’il ne se dissolve plus. Déduis-en sa <b>solubilité en g/L</b>.</p>`,objs(){return[]},
 draw(S,M){const max=M.s/10,dis=Math.min(S.m,max),rest=Math.max(0,S.m-max);let s=beaker(220,140,160,180,.62);

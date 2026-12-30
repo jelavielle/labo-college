@@ -20,7 +20,7 @@ const EXO={vars:()=>({d:PICK([680,1020,1700,3400]),dl:PICK([384000,150000000]),t
  QE(['Décrire un signal et son trajet.','Utiliser d = v × t pour la lumière et le son.','Connaître le domaine des sons audibles.'],'Dans <b>Manipuler</b>, envoie un message en morse.',()=>signaux(1))]};
 const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
 const WORDS=['SOS','LABO','SON','ONDE','PHARE','RADIO','LUNE'];
-const DEF={title:'Envoyer un message en morse',kick:'Paillasse virtuelle · lampe de signalisation',
+const DEF={title:'Envoyer un message en morse',kick:'Paillasse virtuelle : lampe de signalisation',
 mission(){return{w:PICK(WORDS)}},init(){return{cur:'',out:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> envoie le mot <b>${M.w}</b> en morse avec la lampe : point = flash court, trait = flash long ; « lettre suivante » entre deux lettres.</p>`,objs(){return[]},
 draw(S,M){let s='';const tab=Object.entries(MORSE).filter(([l])=>M.w.includes(l));tab.forEach(([l,c],i)=>s+=T(60+i*90,60,l+' : '+c,{s:15,b:1,a:'start'}));const k=M.w.length;
