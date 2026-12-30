@@ -1,8 +1,8 @@
 {
  "title": "Labo Collège",
  "desc": "Labo Collège : physique-chimie de la 6e à la 3e, cours animés, paillasses virtuelles, exercices à valeurs aléatoires et entraînement au brevet.",
- "kick": "Physique-chimie · {niveau}",
- "footer": "<a href=\"videos/index.html\">Vidéos animées</a> · <a href=\"flash/index.html\">Flashcards</a> · <a href=\"apropos.html\">Crédits, bibliothèques et outils</a> · <a href=\"mentions-legales.html\">Mentions légales et licence</a><br>Labo Collège : site de physique-chimie réalisé par M. Lavielle avec l’aide de Claude (IA d’Anthropic). Simulations idéalisées, à confronter aux vraies expériences.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT. Aucune donnée personnelle collectée.",
+ "kick": "Physique-chimie : {niveau}",
+ "footer": "<a href=\"videos/index.html\">Vidéos animées</a> · <a href=\"flash/index.html\">Flashcards</a> · <a href=\"apropos.html\">Crédits, bibliothèques et outils</a> · <a href=\"mentions-legales.html\">Mentions légales et licence</a><br>Site de physique-chimie fait par M. Lavielle avec l’aide de Claude, une IA d’Anthropic. Les simulations sont idéalisées : rien ne remplace une vraie expérience.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT. Aucune donnée personnelle n’est collectée.",
  "themes": {
   "matiere": "Organisation et transformations de la matière",
   "mouvement": "Mouvement et interactions",
@@ -270,31 +270,31 @@
    [
     "×",
     "Maths : proportionnalité et produit en croix",
-    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "Tableaux, graphiques, coefficient, produit en croix, pourcentages et échelles.",
     "maths/ch01.html"
    ],
    [
     "↔",
     "Maths : conversions d’unités",
-    "tableau de conversion, volumes, durées, vitesses",
+    "Le tableau de conversion, les volumes, les durées et les vitesses.",
     "maths/ch02.html"
    ],
    [
     "∆",
     "Maths : utiliser une formule",
-    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "Le triangle pour isoler une grandeur, par exemple d = v × t ou U = R × I.",
     "maths/ch03.html"
    ],
    [
     "⏱",
     "Questions flash du brevet",
-    "une question au hasard sur tout le programme, réponse immédiate",
+    "Une question au hasard sur tout le programme, avec la réponse tout de suite.",
     "dnb/flash.html"
    ],
    [
     "∑",
     "Le formulaire du brevet",
-    "v = d/t, P = m × g, U = R × I, E = P × t, Ec = ½ m v²…",
+    "Toutes les formules à connaître : v = d/t, P = m × g, U = R × I, E = P × t, Ec = ½ m v²…",
     "dnb/formulaire.html"
    ]
   ],
@@ -302,13 +302,13 @@
    [
     "×",
     "Maths : proportionnalité et produit en croix",
-    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "Tableaux, graphiques, coefficient, produit en croix, pourcentages et échelles.",
     "maths/ch01.html"
    ],
    [
     "↔",
     "Maths : conversions d’unités",
-    "tableau de conversion, volumes, durées, vitesses",
+    "Le tableau de conversion, les volumes, les durées et les vitesses.",
     "maths/ch02.html"
    ]
   ],
@@ -316,19 +316,19 @@
    [
     "×",
     "Maths : proportionnalité et produit en croix",
-    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "Tableaux, graphiques, coefficient, produit en croix, pourcentages et échelles.",
     "maths/ch01.html"
    ],
    [
     "↔",
     "Maths : conversions d’unités",
-    "tableau de conversion, volumes, durées, vitesses",
+    "Le tableau de conversion, les volumes, les durées et les vitesses.",
     "maths/ch02.html"
    ],
    [
     "∆",
     "Maths : utiliser une formule",
-    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "Le triangle pour isoler une grandeur, par exemple d = v × t ou U = R × I.",
     "maths/ch03.html"
    ]
   ],
@@ -336,19 +336,19 @@
    [
     "×",
     "Maths : proportionnalité et produit en croix",
-    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "Tableaux, graphiques, coefficient, produit en croix, pourcentages et échelles.",
     "maths/ch01.html"
    ],
    [
     "↔",
     "Maths : conversions d’unités",
-    "tableau de conversion, volumes, durées, vitesses",
+    "Le tableau de conversion, les volumes, les durées et les vitesses.",
     "maths/ch02.html"
    ],
    [
     "∆",
     "Maths : utiliser une formule",
-    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "Le triangle pour isoler une grandeur, par exemple d = v × t ou U = R × I.",
     "maths/ch03.html"
    ]
   ],
@@ -356,19 +356,19 @@
    [
     "×",
     "Maths : proportionnalité et produit en croix",
-    "tableaux, graphiques, coefficient, produit en croix, pourcentages, échelles",
+    "Tableaux, graphiques, coefficient, produit en croix, pourcentages et échelles.",
     "maths/ch01.html"
    ],
    [
     "↔",
     "Maths : conversions d’unités",
-    "tableau de conversion, volumes, durées, vitesses",
+    "Le tableau de conversion, les volumes, les durées et les vitesses.",
     "maths/ch02.html"
    ],
    [
     "∆",
     "Maths : utiliser une formule",
-    "le triangle pour isoler une grandeur : d = v × t, U = R × I…",
+    "Le triangle pour isoler une grandeur, par exemple d = v × t ou U = R × I.",
     "maths/ch03.html"
    ]
   ]
