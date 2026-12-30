@@ -65,5 +65,5 @@ demo:[['a','on'],['a','p'],['a','p'],['a','rec'],['a','p'],['a','p'],['a','rec']
 window.CHAP={num:6,level:'c3',drill:'none',chip:'6',theme:'energie',themeName:'3e · L’énergie et ses conversions',title:'Résistance et loi d’Ohm',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

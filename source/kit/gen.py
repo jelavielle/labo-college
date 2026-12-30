@@ -32,7 +32,7 @@ def acts(lv,n):
         if 'manip:' in call:out.append(['manip','Paillasse : Manipuler',f'{lv}/{n}.html#paillasse'])
         return out
     for tid,lab,ty in re.findall(r"\{id:'([\w-]+)',label:'([^']+)',type:'(\w+)'",s):
-        lab=re.sub(r'\s*[🖐]','',lab).strip()
+        lab=re.sub(r'\s*[🖐🎲]','',lab).strip()
         if ty=='slides' and tid!='cours':out.append(['anim','Animation : '+lab,f'{lv}/{n}.html#{tid}'])
         elif ty=='exo':out.append(['exo',lab,f'{lv}/{n}.html#{tid}'])
         elif ty=='manip':out.append(['manip','Paillasse : '+lab,f'{lv}/{n}.html#{tid}'])

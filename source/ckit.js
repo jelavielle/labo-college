@@ -46,8 +46,8 @@ const QE=(items,next,frame)=>({title:'Bilan',kind:'end',html:'<p>C’est termin�
 function CHAPTER(o){window.CHAP={num:o.num,level:o.level,drill:'none',chip:String(o.num),theme:o.theme,themeName:o.themeName,title:o.title,tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:o.slides},
  ...(o.exo?[{id:'exercice',label:'Exercice guidé',type:'exo',kick:'Exercice',...o.exo}]:[]),
- ...(o.exo2?[{id:'entraine',label:'Entraîne-toi',type:'exo',kick:'Entraînement',...o.exo2}]:[]),
- ...(o.manip?[{id:'paillasse',label:'Manipuler',type:'manip',def:o.manip}]:[])]}}
+ ...(o.exo2?[{id:'entraine',label:'Entraîne-toi 🎲',type:'exo',kick:'Entraînement',...o.exo2}]:[]),
+ ...(o.manip?[{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:o.manip}]:[])]}}
 const TN={matiere:'Organisation et transformations de la matière',mouvement:'Mouvement et interactions',energie:'L’énergie et ses conversions',ondes:'Des signaux pour observer et communiquer'};
 /* manip « trier des cartes » : items [[texte, n° de bac, explication]], bacs [noms] */
 function SORTER(o){const nb=o.bins.length,W=560/nb;return{title:o.title,kick:o.kick||'Paillasse virtuelle : tri',

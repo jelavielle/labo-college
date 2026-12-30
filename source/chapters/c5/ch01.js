@@ -83,5 +83,5 @@ demo:[['a','heat'],['f',(S,M)=>{for(let i=0;i<10;i++){S.t+=60;DEF.tick(2,S,M);S.
 window.CHAP={num:1,level:'c5',drill:'none',chip:'1',theme:'matiere',themeName:'5e · Organisation et transformations de la matière',title:'États de la matière et changements d’état',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
