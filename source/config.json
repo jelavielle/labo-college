@@ -2,7 +2,7 @@
  "title": "Labo Collège",
  "desc": "Labo Collège : physique-chimie de la 6e à la 3e, cours animés, paillasses virtuelles, exercices à valeurs aléatoires et entraînement au brevet.",
  "kick": "Physique-chimie : {niveau}",
- "footer": "<a href=\"videos/index.html\">Vidéos animées</a> · <a href=\"flash/index.html\">Flashcards</a> · <a href=\"apropos.html\">Crédits, bibliothèques et outils</a> · <a href=\"mentions-legales.html\">Mentions légales et licence</a><br>Site de physique-chimie fait par M. Lavielle avec l’aide de Claude, une IA d’Anthropic. Les simulations sont idéalisées : rien ne remplace une vraie expérience.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT. Aucune donnée personnelle n’est collectée.",
+ "footer": "<a href=\"videos/index.html\">Vidéos animées</a> · <a href=\"flash/index.html\">Flashcards</a> · <a href=\"apropos.html\">Crédits, bibliothèques et outils</a> · <a href=\"mentions-legales.html\">Mentions légales et licence</a><br>Site fait par J. L., prof de physique-chimie en lycée, avec l’aide de Claude, une IA d’Anthropic. Les simulations sont idéalisées : rien ne remplace une vraie expérience.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT. Aucune donnée personnelle n’est collectée.",
  "themes": {
   "matiere": "Organisation et transformations de la matière",
   "mouvement": "Mouvement et interactions",
