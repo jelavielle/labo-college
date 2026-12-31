@@ -1,4 +1,4 @@
-"""Générateur commun des sites « Labo » (collège, prépa) : même moteur et même présentation que Labo Lycée Langevin.
+"""Générateur commun des sites « Labo » (collège, prépa) : même moteur et même présentation que Labo Lycée.
 Usage : python3 gen.py ../college   (lit config.json et chapters/<niveau>/chNN.js, écrit dans site/)"""
 import json,os,re,sys,glob,shutil
 K='/home/claude/chapkit';ROOT=os.path.abspath(sys.argv[1]);C=json.load(open(ROOT+'/config.json'));OUT=ROOT+'/site'

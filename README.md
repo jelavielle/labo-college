@@ -2,9 +2,9 @@
 
 Cours animés, exercices guidés à valeurs aléatoires et paillasses virtuelles de physique-chimie pour le collège : 6e (sciences et technologie), 5e, 4e, 3e et préparation au brevet.
 
-Site : https://jelavielle.github.io/labo-college/
+Site : https://jerlav.forge.apps.education.fr/labo-college/
 
-Site frère pour le lycée : [Labo Lycée Langevin](https://jelavielle.github.io/labo-lycee-langevin/).
+Site frère pour le lycée : [Labo Lycée](https://jerlav.forge.apps.education.fr/labo-lycee-langevin/).
 
 - Aucun compte, aucune donnée élève, aucun traceur : tout est hébergé sur le site.
 - Le dossier `source/` contient les chapitres (`source/chapters/<niveau>/chNN.js`) et le générateur (`source/kit/gen.py`).
@@ -13,7 +13,7 @@ Code sous licence (voir `LICENSE`), contenus pédagogiques : voir `LICENCE-CONTE
 
 ## Fabriqué avec
 
-Site réalisé par M. Lavielle avec l’aide de Claude, l’IA d’Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
+Site réalisé par J. L. avec l’aide de Claude, l’IA d’Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
 
 - les bibliothèques embarquées : three.js, polices Atkinson Hyperlegible et Fredoka ;
 - les outils de fabrication : Python, Manim Community, LuaLaTeX, FFmpeg, Playwright ;
